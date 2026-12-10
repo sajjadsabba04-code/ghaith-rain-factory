@@ -133,7 +133,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:34px}
     <h3>انتقل داخل المصنع</h3>
     <div class="nav">
       <a class="n-drop" href="drop-quiz.html">تقييم ورشة القطرة<small>5 أسئلة بتغذية راجعة</small></a>
-      <a class="n-heat" href="heat.html">مختبر الحرارة<small>المسار الثاني</small></a>
+      <a class="n-heat" href="heat.html">مختبر الحرارة<small>خطوتك التالية بعد الورشة</small></a>
       <a class="n-storm" href="storm.html">برج العواصف<small>المسار الثالث</small></a>
       <a class="n-control" href="control.html">غرفة التحكم<small>نشاط الهدف WebAR</small></a>
       <a class="n-book" href="index.html">روابط الدرس<small>العودة إلى الكتاب</small></a>
@@ -219,7 +219,7 @@ function pond(v){const fr=v<=0;$('pond').innerHTML=`<ellipse cx="110" cy="72" rx
 $('sl').oninput=e=>pond(+e.target.value);
 $('chk4').onclick=()=>{const v=+$('sl').value;max++;if(v===0){score++;fb('fb4',true,'ممتاز! الماء يتجمد عند صفر سيليزية. تحت الصفر يبقى جليدًا، وفوقه يكون ماء سائلًا.');Ghaith.speak('ممتاز! الماء يتجمد عند صفر سيليزية.');finishSt(4)}else fb('fb4',false,v>0?'ما زالت الدرجة أعلى من نقطة التجمد؛ البركة ما زالت سائلة. اخفض الدرجة.':'البركة متجمدة، لكن نقطة التجمد نفسها أعلى قليلًا. ارفع الدرجة حتى تصل إلى أول درجة يبدأ عندها التجمد.');stars()};
 function end(){for(let k=1;k<=4;k++)$('s'+k).classList.add('hidden');$('end').classList.remove('hidden');const s=Math.round(score/max*5);$('endStars').textContent='★'.repeat(s)+'☆'.repeat(5-s);
-  $('endMsg').textContent='أنهيت المحطات الأربع! إجاباتك الصحيحة '+score+' من '+max+' محاولة. الآن انتقل إلى تقييم الورشة.';Ghaith.store('drop',{score,max});Ghaith.speak('مبروك! حصلت على شارة متدرّب القطرة. انتقل الآن إلى تقييم الورشة.')}
+  $('endMsg').textContent='أنهيت المحطات الأربع! إجاباتك الصحيحة '+score+' من '+max+' محاولة. الآن انتقل إلى تقييم الورشة، ثم إلى مختبر الحرارة قبل غرفة التحكم.';Ghaith.store('drop',{score,max});Ghaith.speak('مبروك! حصلت على شارة متدرّب القطرة. انتقل الآن إلى تقييم الورشة.')}
 $('replay').onclick=()=>{score=0;max=0;done={};mi=0;ti=0;s1();s2();s3();pond(20);$('sl').value=20;tab(1);stars()};
 s1();s2();s3();pond(20);tab(1);stars();
 }
