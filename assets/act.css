@@ -1,0 +1,18 @@
+/* أنشطة المصنع (مشتركة مع الكتاب) */
+.stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:4px solid #fff;margin:8px 0}
+.stage>img{display:block;width:100%;height:100%;object-fit:cover}
+.stage svg.ov{position:absolute;left:0;top:0;width:100%;height:100%}
+.stage .tank{position:absolute;top:28%;width:17%;height:48%;cursor:pointer;border-radius:30px}
+.stage .plate{position:absolute;top:71%;width:13%;text-align:center;background:rgba(255,248,225,.95);color:#7a3b0b;font-family:'Baloo Bhaijaan 2';font-weight:800;font-size:clamp(13px,3vw,20px);border-radius:12px;border:2px solid #c58b3a}
+.stage .tagx{position:absolute;background:rgba(19,70,111,.85);color:#fff;font-weight:700;font-size:14px;border-radius:10px;padding:2px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.chip{font:700 16px Tajawal;color:var(--deep);background:#fff;border:2px solid #cfe0ec;border-radius:14px;padding:9px 14px;cursor:pointer;min-height:44px}
+.chip.pick{border-color:var(--sun);box-shadow:0 0 0 4px #ffe9a8}.chip.done{border-color:var(--ok);background:#e6f7ee;color:#11613c}.chip.bad{border-color:var(--bad);background:#fdecea}
+.afb{min-height:26px;font-weight:700;border-radius:12px;padding:0 10px}.afb.ok{background:#e6f7ee;color:#11613c;padding:8px 12px}.afb.no{background:#fdecea;color:#8a2622;padding:8px 12px}
+.mq{font-size:18px;margin:6px 0}
+.valves{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.valves button{font:800 17px Tajawal;border:0;border-radius:999px;padding:10px 20px;color:#fff;cursor:pointer;min-height:44px}.valves .vh{background:#e2662c}.valves .vc{background:#2f7fd0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ms1{display:block;font-size:15.5px;margin:4px 0;padding:6px 10px;border-radius:10px;background:#fff7ee}.ms1.ok{background:#e6f7ee;color:#11613c;font-weight:700}
+.stp{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}.stp span{padding:5px 10px;border-radius:999px;background:#eee;color:#777;font-weight:700;font-size:14.5px}.stp span.on{background:var(--accent);color:#fff}
+.btn.chk{cursor:pointer}
+.th{max-width:130px}

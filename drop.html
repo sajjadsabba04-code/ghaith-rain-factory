@@ -6,30 +6,8 @@
 <title>ورشة القطرة — رحلة القطرة</title>
 <meta name="description" content="لعبة تعليمية: ساعد غيث يرتّب رحلة القطرة — فرز حالات الماء، آلة التحولات، قراءة مقياس الحرارة، وضبط نقطة التجمد. المسار الأول لدرس الغيوم والهطل.">
 <link rel="stylesheet" href="assets/style.css">
-<style>
-.stations{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
-.stations button{flex:1;min-width:120px;min-height:44px;border-radius:14px;border:2px solid #cfe9f2;background:#fff;font:700 15px Tajawal;color:var(--deep);cursor:pointer}
-.stations button.cur{background:var(--accent);color:#fff;border-color:var(--accent)}
-.stations button.done::after{content:" ✓"}
-.jars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
-.jar{border:3px dashed #9fd6e6;border-radius:18px 18px 30px 30px;padding:10px 6px;min-height:150px;background:linear-gradient(180deg,#fff,#eaf8fc);text-align:center;cursor:pointer;transition:.2s}
-.jar.hot{border-color:var(--accent);background:#d9f3fa}
-.jar h4{margin:0 0 6px;font:800 18px 'Baloo Bhaijaan 2'}
-.jar .got{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
-.jar .got span{font-size:12px;background:#fff;border-radius:9px;padding:2px 6px;border:1px solid #cfe9f2}
-.items{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.item{display:flex;flex-direction:column;align-items:center;gap:2px;width:104px;padding:8px 4px;border-radius:16px;background:#fff;border:2px solid #d7e8f3;cursor:grab;font:700 14px Tajawal;color:var(--ink);touch-action:none}
-.item svg{width:46px;height:46px}
-.item.pick{border-color:var(--sun);box-shadow:0 0 0 4px #ffe9a8}
-.machine{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;background:#f3fbfe;border-radius:18px;padding:12px}
-.machine svg{width:90px;height:90px;margin:auto}
-.arrow{font:800 30px 'Baloo Bhaijaan 2';color:var(--accent)}
-.thermo{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
-input[type=range]{width:100%;accent-color:var(--accent);height:34px}
-.big{font:800 40px 'Baloo Bhaijaan 2';color:var(--deep)}
-.badge{text-align:center;padding:16px;border-radius:24px;background:linear-gradient(135deg,#e2f7fc,#fff);border:3px solid var(--accent)}
-.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-</style>
+<link rel="stylesheet" href="assets/act.css">
+
 </head>
 <body class="drop">
 <div class="wrap">
@@ -39,77 +17,17 @@ input[type=range]{width:100%;accent-color:var(--accent);height:34px}
   </div>
   <div class="hero" style="background-image:url(assets/img/hero-drop.webp)">
     <div class="shade"></div>
-    <div class="txt"><h1>ورشة القطرة</h1><p>لعبة: ساعد غيث يرتّب رحلة القطرة</p></div>
+    <div class="txt"><h1>ورشة القطرة</h1><p>لعبة: ساعد غيث يرتّب رحلة القطرة في محطات المصنع</p></div>
     <img class="g" src="assets/img/ghaith-point.webp" alt="غيث يشير">
   </div>
   <div class="ghaith"><img src="assets/img/ghaith-wave.webp" alt="">
     <div class="bubble"><div class="line">مرحبًا بك في ورشة القطرة! هنا تبدأ كل قطرة رحلتها. سنلعب أربع محطات قصيرة: نفرز حالات الماء، ونشغّل آلة التحولات، ونقرأ مقياس الحرارة، ونضبط نقطة التجمد. اجمع النجوم لتحصل على شارة متدرّب القطرة.</div></div>
   </div>
 
-  <div class="card">
-    <div class="row" style="justify-content:space-between"><h2 style="margin:0">لوحة النقاط</h2><span class="stars" id="stars" aria-live="polite"></span></div>
-    <div class="progress"><i id="pbar"></i></div>
-    <div class="stations" id="tabs">
-      <button data-s="1">1. فرز الحالات</button><button data-s="2">2. آلة التحولات</button><button data-s="3">3. اقرأ المقياس</button><button data-s="4">4. نقطة التجمد</button>
-    </div>
-
-    <!-- المحطة 1 -->
-    <section id="s1">
-      <h3>المحطة 1: فرز حالات الماء <span class="pill">م1</span></h3>
-      <p>اضغط على البطاقة ثم اضغط على الوعاء المناسب (أو اسحبها إليه).</p>
-      <div class="items" id="items"></div>
-      <div class="jars">
-        <div class="jar" data-st="solid"><h4>صلب</h4><svg viewBox="0 0 60 40" width="60"><rect x="12" y="8" width="20" height="20" rx="4" fill="#cdeefc" stroke="#5bb7d8" stroke-width="2"/><rect x="28" y="14" width="18" height="18" rx="4" fill="#e3f6fe" stroke="#5bb7d8" stroke-width="2"/></svg><div class="got"></div></div>
-        <div class="jar" data-st="liquid"><h4>سائل</h4><svg viewBox="0 0 60 40" width="60"><path d="M6 24q8-8 16 0t16 0 16 0v12H6z" fill="#3fa7e0"/></svg><div class="got"></div></div>
-        <div class="jar" data-st="gas"><h4>غاز</h4><svg viewBox="0 0 60 40" width="60"><g fill="none" stroke="#9db7c9" stroke-width="3" stroke-linecap="round"><path d="M16 34q-6-8 0-14t0-16"/><path d="M30 34q-6-8 0-14t0-16"/><path d="M44 34q-6-8 0-14t0-16"/></g></svg><div class="got"></div></div>
-      </div>
-      <div class="fb" id="fb1"></div>
-    </section>
-
-    <!-- المحطة 2 -->
-    <section id="s2" class="hidden">
-      <h3>المحطة 2: آلة التحولات <span class="pill">م2</span></h3>
-      <p>شاهد ما يحدث داخل الآلة، ثم اختر اسم التحوّل.</p>
-      <div class="machine"><div id="mA"></div><div class="arrow" id="mArrow">←</div><div id="mB"></div></div>
-      <p class="q" id="mQ" style="text-align:center"></p>
-      <div class="opts" id="mO" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
-      <div class="fb" id="fb2"></div>
-      <p class="pill" id="mN" style="margin-top:8px"></p>
-    </section>
-
-    <!-- المحطة 3 -->
-    <section id="s3" class="hidden">
-      <h3>المحطة 3: اقرأ مقياس الحرارة <span class="pill">م5</span></h3>
-      <p>انظر إلى أين يصل السائل الأحمر في المقياس. كل خط صغير = 5 درجات.</p>
-      <div class="thermo"><svg id="th" viewBox="0 0 120 300" width="130" aria-label="مقياس حرارة"></svg><div class="opts" id="tO" style="min-width:180px"></div></div>
-      <div class="fb" id="fb3"></div>
-      <p class="pill" id="tN" style="margin-top:8px"></p>
-    </section>
-
-    <!-- المحطة 4 -->
-    <section id="s4" class="hidden">
-      <h3>المحطة 4: اضبط نقطة التجمد <span class="pill">م3 + م5</span></h3>
-      <p>حرّك المقياس حتى تصل إلى الدرجة التي <b>يبدأ عندها الماء بالتجمد</b>، وراقب البركة.</p>
-      <div class="thermo">
-        <svg id="pond" viewBox="0 0 220 120" width="260" aria-label="بركة ماء"></svg>
-        <div style="flex:1;min-width:200px;text-align:center"><div class="big"><span id="tv">20</span> سيليزية</div>
-        <input type="range" id="sl" min="-10" max="40" step="1" value="20" aria-label="درجة الحرارة"></div>
-      </div>
-      <div class="row" style="justify-content:center;margin-top:8px"><button class="btn" id="chk4">ثبّت الدرجة</button></div>
-      <div class="fb" id="fb4"></div>
-    </section>
-
-    <section id="end" class="hidden">
-      <div class="badge">
-        <img src="assets/img/ghaith-celebrate.webp" alt="" style="width:120px">
-        <h2>شارة متدرّب القطرة</h2>
-        <p id="endMsg"></p>
-        <div class="stars" id="endStars"></div>
-        <div class="row" style="justify-content:center;margin-top:10px"><a class="btn" href="drop-quiz.html">انتقل إلى تقييم الورشة</a><button class="btn ghost" id="replay">العب مرة أخرى</button></div>
-      </div>
-    </section>
-  </div>
-
+  <div class="card"><h2>المحطة 1: فرز حالات الماء <span class="pill">م1</span></h2><div data-act="sort"><div class="stage"><img src="assets/img/st-sort.jpg" alt="مشهد من مصنع الهطل"/><svg xmlns="http://www.w3.org/2000/svg" class="ov" viewBox="0 0 800 450"></svg><div class="tank" data-st="g" style="left:65.5%"></div><div class="plate" style="left:67.5%">غاز</div><div class="tank" data-st="l" style="left:41.5%"></div><div class="plate" style="left:43.5%">سائل</div><div class="tank" data-st="s" style="left:17.5%"></div><div class="plate" style="left:19.5%">صلب</div></div><p class="mq">اضغط على بطاقة، ثم اضغط على الخزان المناسب لحالتها.</p><div class="chips"></div><div class="afb"></div></div></div>
+<div class="card"><h2>المحطة 2: آلة التحولات <span class="pill">م2</span></h2><div data-act="machine"><div class="stage"><img src="assets/img/st-machine.jpg" alt="مشهد من مصنع الهطل"/><svg xmlns="http://www.w3.org/2000/svg" class="ov" viewBox="0 0 800 450"><text x="640" y="40" font-size="20" font-weight="800" fill="#7a3b0b" text-anchor="middle">المدخل</text><text x="150" y="312" font-size="20" font-weight="800" fill="#7a3b0b" text-anchor="middle">المخرج</text></svg></div><p class="mq"></p><div class="valves"><button type="button" class="vh">مقبض الحرارة (البرتقالي)</button><button type="button" class="vc">مقبض البرودة (الأزرق)</button></div><div class="chips names"></div><div class="afb"></div></div></div>
+<div class="card"><h2>المحطتان 3 و4: اقرأ المقياس ونقطة التجمد <span class="pill">م5 + م3</span></h2><div data-act="thermo"><div class="two"><div class="card" style="padding:12px"><h3>المحطة 3: اقرأ المقياس <span class="pill tn"></span></h3><p class="small">كل خط صغير = 5 درجات.</p><div style="display:flex;gap:10px;align-items:center"><svg xmlns="http://www.w3.org/2000/svg" class="th" viewBox="0 0 130 310" width="130" height="310"></svg><div class="chips topts" style="flex-direction:column"></div></div><div class="afb"></div></div><div class="card" style="padding:12px" data-act="freeze"><h3>المحطة 4: نقطة التجمد</h3><p class="small">حرّك المقياس حتى <b>يبدأ</b> ماء البركة بالتجمد، ثم ثبّت.</p><svg xmlns="http://www.w3.org/2000/svg" class="pond" viewBox="0 0 400 230" style="width:100%;max-width:360px;height:auto"></svg><p class="center" style="font-size:22px;font-weight:800;margin:0"><span class="tv">20</span> سيليزية</p><input type="range" min="-10" max="40" step="1" value="20" aria-label="درجة الحرارة"/><p class="center"><span class="btn chk" role="button" tabindex="0">ثبّت الدرجة</span></p><div class="afb"></div></div></div></div></div>
+<div class="card" style="text-align:center"><img src="assets/img/ghaith-celebrate.webp" alt="" style="width:110px"><h2>أنهيت المحطات؟</h2><p>انتقل إلى تقييم الورشة، ثم إلى مختبر الحرارة قبل غرفة التحكم.</p><a class="btn" href="drop-quiz.html">تقييم ورشة القطرة</a></div>
   <div class="tip"><b>نصيحة من غيث:</b> تذكّر القاعدة الذهبية: الحرارة تحوّل الماء من صلب إلى سائل إلى غاز، والبرودة تعيده من غاز إلى سائل إلى صلب. والماء يتجمد عند صفر سيليزية.</div>
 
   <div class="card">
@@ -142,87 +60,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:34px}
   <p class="foot">درس «الغيوم والهطل» — علوم الصف الخامس — إعداد: سجاد علي رضي — TCIT419</p>
 </div>
 <script src="assets/ghaith.js"></script>
-<script>
-{
-const $=id=>document.getElementById(id);let score=0,max=0,done={};
-const ICON={
- ice:'<svg viewBox="0 0 48 48"><rect x="8" y="12" width="22" height="22" rx="5" fill="#cdeefc" stroke="#5bb7d8" stroke-width="2"/><rect x="20" y="18" width="20" height="20" rx="5" fill="#e6f7fe" stroke="#5bb7d8" stroke-width="2"/></svg>',
- sea:'<svg viewBox="0 0 48 48"><path d="M2 26q6-6 11 0t11 0 11 0 11 0v18H2z" fill="#2e8fd0"/><path d="M2 34q6-6 11 0t11 0 11 0 11 0" stroke="#bfe6fb" stroke-width="2" fill="none"/></svg>',
- kettle:'<svg viewBox="0 0 48 48"><path d="M10 40h26a2 2 0 0 0 2-2l-3-14H11L8 38a2 2 0 0 0 2 2z" fill="#9aa9b8"/><path d="M35 26l8-6" stroke="#9aa9b8" stroke-width="4"/><g fill="none" stroke="#b7c7d4" stroke-width="2.5" stroke-linecap="round"><path d="M40 18q-3-4 0-7t0-8"/><path d="M45 16q-3-4 0-7"/></g></svg>',
- hail:'<svg viewBox="0 0 48 48"><circle cx="16" cy="28" r="8" fill="#eef8ff" stroke="#8cbfdd" stroke-width="2"/><circle cx="32" cy="22" r="10" fill="#f5fbff" stroke="#8cbfdd" stroke-width="2"/><circle cx="30" cy="36" r="6" fill="#eef8ff" stroke="#8cbfdd" stroke-width="2"/></svg>',
- juice:'<svg viewBox="0 0 48 48"><path d="M12 10h24l-3 32H15z" fill="#fff" stroke="#9cc" stroke-width="2"/><path d="M13.5 20h21l-2 21H15.5z" fill="#ffb347"/></svg>',
- vapor:'<svg viewBox="0 0 48 48"><g fill="#dbe7ef"><circle cx="14" cy="26" r="9"/><circle cx="26" cy="20" r="11"/><circle cx="36" cy="28" r="8"/></g><g fill="#9db7c9"><circle cx="12" cy="40" r="1.6"/><circle cx="22" cy="42" r="1.6"/><circle cx="32" cy="41" r="1.6"/></g></svg>',
- drop:'<svg viewBox="0 0 48 48"><path d="M24 6C18 16 12 22 12 30a12 12 0 0 0 24 0c0-8-6-14-12-24z" fill="#3fa7e0"/><path d="M18 30a6 6 0 0 0 4 6" stroke="#fff" stroke-width="2" fill="none"/></svg>',
- pond:'<svg viewBox="0 0 48 48"><ellipse cx="24" cy="30" rx="20" ry="10" fill="#d9f2ff" stroke="#7fb9d8" stroke-width="2"/><path d="M12 28l6 4 6-5 6 5 6-3" stroke="#9bd0ea" stroke-width="2" fill="none"/></svg>',
- tea:'<svg viewBox="0 0 48 48"><path d="M10 22h24v8a12 12 0 0 1-24 0z" fill="#b5651d"/><path d="M34 24h4a4 4 0 0 1 0 8h-4" stroke="#b5651d" stroke-width="3" fill="none"/><g fill="none" stroke="#b7c7d4" stroke-width="2.5" stroke-linecap="round"><path d="M16 18q-3-4 0-7t0-8"/><path d="M26 18q-3-4 0-7t0-8"/></g></svg>'
-};
-const ITEMS=[['ice','مكعب ثلج','solid'],['sea','ماء البحر','liquid'],['kettle','بخار الغلاية','gas'],['hail','حبات البَرَد','solid'],['juice','عصير في كوب','liquid'],['vapor','بخار الماء في الهواء','gas'],['pond','بركة متجمدة','solid'],['drop','قطرة مطر','liquid'],['tea','بخار فوق الشاي','gas']];
-const STN={solid:'الصلبة',liquid:'السائلة',gas:'الغازية'};
-function stars(){const s=Math.round(score/Math.max(max,1)*5);$('stars').textContent='★'.repeat(s)+'☆'.repeat(5-s);$('pbar').style.width=(Object.keys(done).length/4*100)+'%'}
-function tab(n){for(let k=1;k<=4;k++)$('s'+k).classList.toggle('hidden',k!==n);$('end').classList.add('hidden');document.querySelectorAll('#tabs button').forEach(b=>{b.classList.toggle('cur',+b.dataset.s===n);b.classList.toggle('done',!!done[b.dataset.s])})}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(+b.dataset.s));
-function fb(id,ok,msg){const e=$(id);e.className='fb '+(ok?'ok':'no');e.textContent=msg}
-function finishSt(n){done[n]=1;stars();tab(n);if(Object.keys(done).length===4)setTimeout(end,900);else setTimeout(()=>{for(let k=1;k<=4;k++)if(!done[k]){tab(k);break}},1400)}
-// المحطة 1
-let pick=null,left=ITEMS.length;
-function s1(){
-  $('items').innerHTML=ITEMS.map((it,i)=>`<div class="item" data-i="${i}" tabindex="0" role="button">${ICON[it[0]]}<span>${it[1]}</span></div>`).join('');
-  document.querySelectorAll('.jar .got').forEach(g=>g.innerHTML='');left=ITEMS.length;
-  document.querySelectorAll('.item').forEach(el=>{
-    el.onclick=()=>{document.querySelectorAll('.item').forEach(x=>x.classList.remove('pick'));el.classList.add('pick');pick=el};
-    el.onkeydown=e=>{if(e.key==='Enter')el.click()};
-    el.onpointerdown=e=>{pick=el;el.classList.add('pick');el.setPointerCapture(e.pointerId);const sx=e.clientX,sy=e.clientY;
-      el.onpointermove=m=>{el.style.transform=`translate(${m.clientX-sx}px,${m.clientY-sy}px)`};
-      el.onpointerup=u=>{el.onpointermove=null;el.style.transform='';const t=document.elementFromPoint(u.clientX,u.clientY);const j=t&&t.closest('.jar');if(j)drop(j)}};
-  });
-}
-function drop(j){
-  if(!pick)return;const it=ITEMS[+pick.dataset.i];max++;
-  if(it[2]===j.dataset.st){score++;const s=document.createElement('span');s.textContent=it[1];j.querySelector('.got').appendChild(s);pick.remove();left--;
-    fb('fb1',true,'صحيح! '+it[1]+' في الحالة '+STN[it[2]]+'.');
-    if(left===0){fb('fb1',true,'رائع! فرزت كل البطاقات. الجليد والبَرَد صلب، والماء والعصير والمطر سائل، والبخار غاز.');Ghaith.speak('رائع! انتقل إلى آلة التحولات.');finishSt(1)}}
-  else{pick.classList.add('shake');setTimeout(()=>pick&&pick.classList.remove('shake'),400);fb('fb1',false,'حاول مرة أخرى: هل '+it[1]+' له شكل ثابت (صلب)، أم يجري ويأخذ شكل الإناء (سائل)، أم ينتشر في الهواء (غاز)؟')}
-  pick=null;stars();
-}
-document.querySelectorAll('.jar').forEach(j=>j.onclick=()=>drop(j));
-// المحطة 2
-const W=t=>`<svg viewBox="0 0 90 90"><text x="45" y="84" font-size="12" text-anchor="middle" fill="#13466f" font-family="Tajawal">${t}</text>`;
-const PIC={ice:W('جليد')+'<rect x="22" y="18" width="46" height="46" rx="8" fill="#cdeefc" stroke="#5bb7d8" stroke-width="3"/></svg>',
- water:W('ماء سائل')+'<path d="M45 10C35 28 24 38 24 50a21 21 0 0 0 42 0c0-12-11-22-21-40z" fill="#3fa7e0"/></svg>',
- vapor:W('بخار ماء')+'<g fill="none" stroke="#9db7c9" stroke-width="4" stroke-linecap="round"><path d="M28 66q-8-10 0-20t0-24"/><path d="M45 66q-8-10 0-20t0-24"/><path d="M62 66q-8-10 0-20t0-24"/></g></svg>',
- drops:W('قطرات ماء')+'<g fill="#3fa7e0"><circle cx="30" cy="40" r="7"/><circle cx="52" cy="30" r="6"/><circle cx="60" cy="54" r="8"/><circle cx="38" cy="60" r="5"/></g></svg>'};
-const MAC=[['water','vapor','حرارة','تحوّل الماء السائل إلى بخار ماء يسمى…','التبخر','مثل: تجفّ الملابس المبللة تحت الشمس.'],
- ['vapor','drops','برودة','تحوّل بخار الماء إلى قطرات ماء عندما يبرد يسمى…','التكاثف','مثل: قطرات الماء على كوب العصير البارد، وتكوّن الغيوم.'],
- ['water','ice','برودة','تحوّل الماء السائل إلى جليد يسمى…','التجمد','مثل: صنع مكعبات الثلج في المجمّد.'],
- ['ice','water','حرارة','تحوّل الجليد إلى ماء سائل يسمى…','الانصهار','مثل: ذوبان المثلجات في يوم حار.'],
- ['vapor','drops','برودة','في الصباح نجد قطرات ماء على زجاج السيارة البارد. ما اسم هذا التحوّل؟','التكاثف','بخار الماء في الهواء يبرد عند الزجاج فيتكاثف.'],
- ['ice','water','حرارة','تركنا قطعة جليد في الشمس فصارت ماء. ما اسم هذا التحوّل؟','الانصهار','الحرارة تحوّل الصلب إلى سائل.']];
-const PR=['التبخر','التكاثف','التجمد','الانصهار'];let mi=0;
-function s2(){const m=MAC[mi];$('mA').innerHTML=PIC[m[0]];$('mB').innerHTML=PIC[m[1]];$('mArrow').innerHTML=m[2]==='حرارة'?'<span style="color:#e2562c">← حرارة</span>':'<span style="color:#2f7fd0">← برودة</span>';
-  $('mQ').textContent=m[3];$('mN').textContent='آلة '+(mi+1)+' من '+MAC.length;$('fb2').className='fb';
-  $('mO').innerHTML=PR.map(p=>`<button class="opt">${p}</button>`).join('');
-  $('mO').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{max++;if(b.textContent===m[4]){score++;b.classList.add('right');fb('fb2',true,'صحيح: '+m[4]+'. '+m[5]);$('mO').querySelectorAll('.opt').forEach(x=>x.disabled=true);setTimeout(()=>{mi++;if(mi<MAC.length)s2();else{fb('fb2',true,'أحسنت! شغّلت كل الآلات.');finishSt(2)}},1700)}else{b.classList.add('wrong');fb('fb2',false,'ليس '+b.textContent+'. انظر: هل أضفنا حرارة أم برودة؟ ومن أي حالة إلى أي حالة؟')}stars()});
-}
-// المحطة 3
-const RD=[25,10,35,-5];let ti=0;
-function drawT(svg,v,lab=true){const y=t=>250-(t+10)*4;let s='<rect x="48" y="20" width="24" height="240" rx="12" fill="#fff" stroke="#8fb4cc" stroke-width="3"/><circle cx="60" cy="268" r="20" fill="#e24b3b"/>';
-  s+=`<rect x="54" y="${y(v)}" width="12" height="${262-y(v)}" fill="#e24b3b"/>`;
-  for(let t=-10;t<=40;t+=5){const yy=y(t);s+=`<line x1="${t%10?30:24}" x2="46" y1="${yy}" y2="${yy}" stroke="#13466f" stroke-width="${t%10?1.5:2.5}"/>`;if(t%10===0&&lab)s+=`<text x="20" y="${yy+5}" font-size="13" text-anchor="end" fill="#13466f" font-family="Tajawal" font-weight="700">${t}</text>`}
-  s+=`<line x1="74" x2="96" y1="${y(0)}" y2="${y(0)}" stroke="#2f7fd0" stroke-width="2" stroke-dasharray="4 3"/><text x="100" y="${y(0)+5}" font-size="11" fill="#2f7fd0" font-family="Tajawal">0</text>`;svg.innerHTML=s}
-function s3(){const v=RD[ti];drawT($('th'),v);$('tN').textContent='قراءة '+(ti+1)+' من '+RD.length;$('fb3').className='fb';
-  const opts=[...new Set([v,v+5,v-5,v+10])].sort(()=>Math.random()-.5);
-  $('tO').innerHTML=opts.map(o=>`<button class="opt">${o} سيليزية</button>`).join('');
-  $('tO').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{max++;if(parseInt(b.textContent)===v){score++;b.classList.add('right');fb('fb3',true,'صحيح! السائل يقف عند '+v+' سيليزية.');$('tO').querySelectorAll('.opt').forEach(x=>x.disabled=true);setTimeout(()=>{ti++;if(ti<RD.length)s3();else finishSt(3)},1500)}else{b.classList.add('wrong');fb('fb3',false,'عُدّ الخطوط من أقرب رقم: كل خط صغير يساوي 5 درجات.')}stars()});
-}
-// المحطة 4
-function pond(v){const fr=v<=0;$('pond').innerHTML=`<ellipse cx="110" cy="72" rx="100" ry="38" fill="${fr?'#e8f6ff':'#3fa7e0'}" stroke="${fr?'#8cbfdd':'#1d6fa8'}" stroke-width="4"/>`+(fr?'<path d="M40 70l20 10 18-14 22 12 20-10 22 12 18-8" stroke="#9fcbe6" stroke-width="3" fill="none"/><path d="M70 58l10 8M130 60l-8 10" stroke="#fff" stroke-width="3"/>':'<path d="M40 72q10-8 20 0t20 0 20 0 20 0 20 0 20 0" stroke="#bfe6fb" stroke-width="3" fill="none"/>')+`<text x="110" y="128" font-size="0">.</text>`;$('tv').textContent=v}
-$('sl').oninput=e=>pond(+e.target.value);
-$('chk4').onclick=()=>{const v=+$('sl').value;max++;if(v===0){score++;fb('fb4',true,'ممتاز! الماء يتجمد عند صفر سيليزية. تحت الصفر يبقى جليدًا، وفوقه يكون ماء سائلًا.');Ghaith.speak('ممتاز! الماء يتجمد عند صفر سيليزية.');finishSt(4)}else fb('fb4',false,v>0?'ما زالت الدرجة أعلى من نقطة التجمد؛ البركة ما زالت سائلة. اخفض الدرجة.':'البركة متجمدة، لكن نقطة التجمد نفسها أعلى قليلًا. ارفع الدرجة حتى تصل إلى أول درجة يبدأ عندها التجمد.');stars()};
-function end(){for(let k=1;k<=4;k++)$('s'+k).classList.add('hidden');$('end').classList.remove('hidden');const s=Math.round(score/max*5);$('endStars').textContent='★'.repeat(s)+'☆'.repeat(5-s);
-  $('endMsg').textContent='أنهيت المحطات الأربع! إجاباتك الصحيحة '+score+' من '+max+' محاولة. الآن انتقل إلى تقييم الورشة، ثم إلى مختبر الحرارة قبل غرفة التحكم.';Ghaith.store('drop',{score,max});Ghaith.speak('مبروك! حصلت على شارة متدرّب القطرة. انتقل الآن إلى تقييم الورشة.')}
-$('replay').onclick=()=>{score=0;max=0;done={};mi=0;ti=0;s1();s2();s3();pond(20);$('sl').value=20;tab(1);stars()};
-s1();s2();s3();pond(20);tab(1);stars();
-}
-</script>
+<script src="assets/qdata.js"></script>
+<script src="assets/act.js"></script>
 </body>
 </html>

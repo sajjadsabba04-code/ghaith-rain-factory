@@ -6,9 +6,10 @@
 <title>مختبر الحرارة — تجارب ثلاثية الأبعاد</title>
 <meta name="description" content="مختبر ثلاثي الأبعاد: تجربة الكوبين لحالة الماء ودرجة الحرارة، وآلة صنع الغيمة للرطوبة وتكوّن الغيوم، مع نموذج واقع معزز. المسار الثاني لدرس الغيوم والهطل.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/act.css">
 <style>
-.stage{position:relative;height:340px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#fff4e6,#ffe0bf);box-shadow:inset 0 0 0 2px #ffd3a6;touch-action:none}
-.stage canvas{display:block;width:100%;height:100%}
+.stage3d{position:relative;height:340px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#fff4e6,#ffe0bf);box-shadow:inset 0 0 0 2px #ffd3a6;touch-action:none}
+.stage3d canvas{display:block;width:100%;height:100%}
 .lbl{position:absolute;top:10px;background:#fff;border-radius:12px;padding:4px 10px;font-weight:800;box-shadow:var(--shadow);font-size:15px}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
 .ctl label{display:block;font-weight:700}
@@ -39,10 +40,13 @@ model-viewer{width:100%;height:360px;border-radius:20px;background:radial-gradie
     <div class="bubble"><div class="line">أهلًا في مختبر الحرارة! سؤالي اليوم: لماذا يكون الماء جليدًا مرة وسائلًا مرة؟ ولماذا تظهر الغيوم في السماء؟ سنستقصي معًا: نتوقع أولًا، ثم نجرب بالنموذج ثلاثي الأبعاد، ثم نفسّر ما رأينا.</div></div>
   </div>
 
+  <div class="card"><h2>التجربة 1: الكوبان العجيبان <span class="pill">م4 + م6</span></h2><div data-act="cups"><p class="small"><b>توقّع أولًا:</b> ماذا يحدث للماء إذا انخفضت حرارته إلى أقل من الصفر؟ ثم حرّك المقياسين.</p><div class="stage"><img src="assets/img/st-bench.jpg" alt="مشهد من مصنع الهطل"/><svg xmlns="http://www.w3.org/2000/svg" class="ov" viewBox="0 0 800 450"></svg></div><div class="two"><label>الكوب (أ): <b class="va"></b> سيليزية<input class="ta" type="range" min="-10" max="40" value="20"/></label><label>الكوب (ب): <b class="vb"></b> سيليزية<input class="tb" type="range" min="-10" max="40" value="5"/></label></div><p class="cmp center" style="font-size:16.5px;margin:4px 0"></p><div class="ms"></div><div class="afb"></div></div></div>
+<div class="card"><h2>التجربة 2: آلة صنع الغيمة <span class="pill">م7 + م8</span></h2><div data-act="cloud"><p class="small"><b>توقّع:</b> هل تتكوّن غيمة فوق الصحراء الجافة كما فوق ساحل البحر؟</p><div class="stage"><img src="assets/img/st-tower.jpg" alt="مشهد من مصنع الهطل"/><svg xmlns="http://www.w3.org/2000/svg" class="ov" viewBox="0 0 800 450"></svg><span class="tagx cs" style="left:12px;top:12px"></span></div><div class="stp"><span>1. يسخن الهواء ويرتفع</span><span>2. يبرد في الأعلى</span><span>3. يتكاثف بخار الماء</span><span>4. تتكوّن الغيمة</span></div><label>الرطوبة (كمية بخار الماء في الهواء): <b class="hv"></b>%<input class="hs" type="range" min="0" max="100" value="80"/></label><div class="chips"><span class="chip coast" role="button">ساحل البحر</span><span class="chip desert" role="button">صحراء جافة</span><span class="chip sun" role="button" style="background:#ffc23d">شغّل مصباح الشمس</span><span class="chip rst" role="button">ابدأ من جديد</span></div><div class="afb"></div></div></div>
+<div class="card"><h2>استكشف أكثر: النموذجان ثلاثيا الأبعاد</h2><p>دوّر المشهدين التاليين بإصبعك وجرّب المتغيرات نفسها في فضاء ثلاثي الأبعاد.</p></div>
   <div class="card">
-    <h2>التجربة 1: الكوبان العجيبان <span class="pill">م4 + م6</span></h2>
+    <h2>الكوبان العجيبان (3D) <span class="pill">م4 + م6</span></h2>
     <p><b>توقّع أولًا:</b> ماذا يحدث للماء إذا انخفضت درجة الحرارة إلى أقل من الصفر؟ ثم حرّك المقياسين ونفّذ المهمات. اسحب داخل المشهد لتدويره.</p>
-    <div class="stage" id="lab1"><span class="lbl" id="la" style="inset-inline-start:10px"></span><span class="lbl" id="lb" style="inset-inline-end:10px"></span></div>
+    <div class="stage3d" id="lab1"><span class="lbl" id="la" style="inset-inline-start:10px"></span><span class="lbl" id="lb" style="inset-inline-end:10px"></span></div>
     <div class="ctl">
       <label>درجة حرارة الكوب (أ): <span id="va"></span> سيليزية<input type="range" id="ta" min="-10" max="40" value="20" aria-label="حرارة الكوب أ"></label>
       <label>درجة حرارة الكوب (ب): <span id="vb"></span> سيليزية<input type="range" id="tb" min="-10" max="40" value="5" aria-label="حرارة الكوب ب"></label>
@@ -52,9 +56,9 @@ model-viewer{width:100%;height:360px;border-radius:20px;background:radial-gradie
   </div>
 
   <div class="card">
-    <h2>التجربة 2: آلة صنع الغيمة <span class="pill">م7 + م8</span></h2>
+    <h2>آلة صنع الغيمة (3D) <span class="pill">م7 + م8</span></h2>
     <p><b>توقّع:</b> هل تتكوّن غيمة فوق الصحراء الجافة كما تتكوّن فوق ساحل البحر؟ اختر المكان، ثم شغّل الشمس وراقب الهواء.</p>
-    <div class="stage" id="lab2" style="background:linear-gradient(180deg,#9fd3f3,#e8f6ff)"><span class="lbl" id="hum" style="inset-inline-start:10px"></span><span class="lbl" id="cl" style="inset-inline-end:10px"></span></div>
+    <div class="stage3d" id="lab2" style="background:linear-gradient(180deg,#9fd3f3,#e8f6ff)"><span class="lbl" id="hum" style="inset-inline-start:10px"></span><span class="lbl" id="cl" style="inset-inline-end:10px"></span></div>
     <div class="steps" id="steps"><span>1. يسخن الهواء ويرتفع</span><span>2. يبرد في الأعلى</span><span>3. يتكاثف بخار الماء</span><span>4. تتكوّن الغيمة</span></div>
     <div class="ctl">
       <label>الرطوبة (كمية بخار الماء في الهواء): <span id="hv"></span>%<input type="range" id="hs" min="0" max="100" value="80" aria-label="الرطوبة"></label>
@@ -104,6 +108,8 @@ model-viewer{width:100%;height:360px;border-radius:20px;background:radial-gradie
 <script src="assets/lib/three.min.js"></script>
 <script src="assets/lib/OrbitControls.js"></script>
 <script src="assets/ghaith.js"></script>
+<script src="assets/qdata.js"></script>
+<script src="assets/act.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);

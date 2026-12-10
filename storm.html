@@ -102,12 +102,19 @@ const HS=[
  {u:.36,v:.56,t:'خريطة الطقس',k:'map'},
  {u:.565,v:.42,t:'مقياس الحرارة',k:'temp'},
  {u:.2,v:.42,t:'نافذة العاصفة',k:'win'},
- {u:.66,v:.64,t:'دفتر الخبير',k:'note'}];
+ {u:.66,v:.64,t:'دفتر الخبير',k:'note'},
+ {u:.8,v:.45,t:'نافذة الصحو',k:'sun'},
+ {u:.71,v:.47,t:'البارومتر',k:'baro'}];
 const got=new Set();
 HS.forEach(h=>{const b=document.createElement('button');b.className='hs';b.innerHTML='<i>+</i>'+h.t;b.onclick=()=>open(h.k);el.appendChild(b);h.el=b;h.p=dir(h.u,h.v).multiplyScalar(400)});
 function upd(){const w=el.clientWidth,hh=el.clientHeight;HS.forEach(h=>{const v=h.p.clone().project(cam);const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;h.el.style.display=vis?'flex':'none';h.el.style.right=(w-(v.x+1)/2*w)+'px';h.el.style.top=((1-v.y)/2*hh)+'px';h.el.classList.toggle('got',got.has(h.k))})}
 let gyro=null;
-(function loop(){if(!drag&&!gyro)lon+=0.00004;look();upd();r.render(s,cam);requestAnimationFrame(loop)})();
+const cv=document.createElement('canvas');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';el.appendChild(cv);const cx=cv.getContext('2d');
+const RD=[...Array(90)].map(()=>({x:Math.random(),y:Math.random(),s:.6+Math.random()*.7}));let flash=0;
+function weather(){const w=cv.width=el.clientWidth,h=cv.height=el.clientHeight;cx.clearRect(0,0,w,h);const u=((lon%1)+1)%1;const storm=u<.32||u>.93;
+ if(storm){cx.strokeStyle='rgba(205,225,255,.55)';cx.lineWidth=1.5;RD.forEach(d=>{d.y+=.018*d.s;if(d.y>1)d.y=0;cx.beginPath();cx.moveTo(d.x*w,d.y*h);cx.lineTo(d.x*w-3,d.y*h+14*d.s);cx.stroke()});if(Math.random()<.005)flash=1}
+ if(flash>0){cx.fillStyle='rgba(255,255,255,'+flash*.55+')';cx.fillRect(0,0,w,h);flash-=.05}}
+(function loop(){if(!drag&&!gyro)lon+=0.00004;look();upd();r.render(s,cam);weather();requestAnimationFrame(loop)})();
 $('gyro').onclick=async()=>{try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission();
   addEventListener('deviceorientation',e=>{if(e.alpha==null)return;gyro=1;lon=-(e.alpha/360)+.36;lat=Math.min(.85,Math.max(.2,1-(e.beta/180)))});$('gyro').textContent='حركة الجوال مفعّلة'}catch(err){$('gyro').textContent='حركة الجوال غير متاحة'}};
 $('fs').onclick=()=>{try{(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}catch(e){}};
@@ -146,6 +153,8 @@ function open(k){M.classList.remove('hidden');let h='';
   P.innerHTML=h;const st={};['o3','o4'].forEach(id=>$(id).querySelectorAll('.opt').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(b.dataset.ok?'right':'wrong');st[id]=!!b.dataset.ok;
    $('tfb').innerHTML=b.dataset.ok?fbx(true,'صحيح! 14 سيليزية أعلى من درجة التجمد، لذلك تسقط القطرات مطرًا سائلًا.'):fbx(false,'قارن 14 سيليزية بدرجة تجمد الماء: أيهما أعلى؟');if(st.o3&&st.o4)key('temp','ممتاز! فسّرت لغز الثلج في البحرين. حصلت على المفتاح الثالث.')}))}
  else if(k==='win'){P.innerHTML=`<h2>نافذة العاصفة</h2><p>انظر إلى الغيوم الرمادية الكثيفة والبرق. عندما تتجمع قطرات الماء في الغيمة يزداد سُمكها ويميل لونها إلى الرمادي، وتصبح القطرات أثقل من أن تبقى معلقة فتسقط هطلًا. والبَرَد يتكوّن غالبًا مرافقًا للعواصف الرعدية.</p><div class="tip"><b>من دفتر غيث:</b> كلما كانت الغيمة أسمك وأغمق، زادت فرصة الهطل.</div><button class="btn" onclick="document.getElementById('modal').classList.add('hidden')">فهمت</button>`;got.add('win')}
+ else if(k==='sun'){P.innerHTML=`<h2>نافذة الصحو</h2><p>سماء صافية وشمس: هكذا يكون الطقس غالبًا عندما يكون فوقنا <b>مرتفع جوي</b>؛ الهواء البارد الجاف يهبط فلا تتكوّن غيوم كثيرة.</p><button class="btn" onclick="document.getElementById('modal').classList.add('hidden')">فهمت</button>`;got.add('sun')}
+ else if(k==='baro'){P.innerHTML=`<h2>البارومتر</h2><p>البارومتر يقيس <b>ضغط الهواء</b>. عندما ينخفض الضغط (منخفض جوي) يرتفع الهواء الدافئ الرطب ويبرد فتتكوّن الغيوم وقد يهطل المطر.</p><button class="btn" onclick="document.getElementById('modal').classList.add('hidden')">فهمت</button>`;got.add('baro')}
  else if(k==='note'){P.innerHTML=`<h2>دفتر الخبير</h2><p>المفاتيح التي جمعتها: <b>${[...got].filter(x=>['rain','map','temp'].includes(x)).length} من 3</b>.</p><ul><li>مقياس المطر: يقيس كمية الهطل بالملليمتر.</li><li>المنخفض الجوي: غيوم وأمطار. المرتفع الجوي: طقس صحو.</li><li>الثلج يحتاج هواءً أقل من درجة التجمد.</li></ul><a class="btn" href="storm-quiz.html">اذهب إلى تحدي البرج</a> <button class="btn ghost" onclick="document.getElementById('modal').classList.add('hidden')">إغلاق</button>`;got.add('note')}
 }
 }
