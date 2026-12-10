@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بطاقة دخول المصنع — الاختبار التشخيصي</title>
+<meta name="description" content="اختبار تشخيصي من 20 سؤالًا للمعارف السابقة لدرس الغيوم والهطل، يحسب الدرجة من 100 ويوجّه التلميذ إلى مساره في مصنع الهطل.">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.qnum{font-family:'Baloo Bhaijaan 2';font-weight:800;color:var(--accent);font-size:20px}
+.drops{display:flex;gap:3px;flex-wrap:wrap;margin:8px 0 2px}
+.drops i{width:14px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#dcecf6;transform:rotate(180deg)}
+.drops i.done{background:var(--accent)}
+.score{font-family:'Baloo Bhaijaan 2';font-size:64px;font-weight:800;color:var(--deep);line-height:1}
+.path{border-radius:24px;padding:16px;color:#fff;margin:12px 0;display:flex;gap:14px;align-items:center}
+.path img{width:90px;flex:none}
+.p-drop{background:linear-gradient(135deg,#1aa7c9,#0f7f9c)}.p-heat{background:linear-gradient(135deg,#f39a35,#d9650f)}.p-storm{background:linear-gradient(135deg,#7c68e0,#4b3aa8)}
+.path h2{color:#fff;margin:0}
+.bar{height:10px;border-radius:9px;background:#e3eef6;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="index.html"><img src="assets/img/ghaith-icon.webp" alt="">مصنع الهطل</a>
+    <span class="pill">بطاقة دخول المصنع</span>
+  </div>
+
+  <section id="intro">
+    <div class="hero" style="background-image:url(assets/img/hero-gate.webp)">
+      <div class="shade"></div>
+      <div class="txt"><h1>بطاقة دخول المصنع</h1><p>20 سؤالًا قصيرًا تحدّد القسم الذي تبدأ منه رحلتك</p></div>
+      <img class="g" src="assets/img/ghaith-wave.webp" alt="غيث يلوّح بيده">
+    </div>
+    <div class="ghaith"><img src="assets/img/ghaith-clipboard.webp" alt="">
+      <div class="bubble"><div class="line">أهلًا يا متدرّب! أنا غيث. قبل أن ندخل مصنع الهطل، أجب عن عشرين سؤالًا قصيرًا. لا تقلق، هذا ليس امتحانًا؛ هو بطاقة تخبرنا من أي قسم تبدأ. اختر إجابة واحدة لكل سؤال.</div></div>
+    </div>
+    <div class="card">
+      <h3>تعليمات قصيرة</h3>
+      <ul>
+        <li>لكل سؤال أربعة اختيارات، واحد منها صحيح.</li>
+        <li>كل سؤال صحيح = 5 درجات، والمجموع من 100.</li>
+        <li>في النهاية ينقلك المصنع تلقائيًا إلى مسارك: <b>ورشة القطرة</b> (أقل من 25)، أو <b>مختبر الحرارة</b> (من 25 إلى 75)، أو <b>برج العواصف</b> (أكثر من 75).</li>
+      </ul>
+      <label class="row" style="margin:8px 0">اسمك (اختياري): <input id="nm" style="font:16px Tajawal;padding:10px;border-radius:12px;border:2px solid #d7e8f3;flex:1;min-width:160px" placeholder="اكتب اسمك"></label>
+      <button class="btn" id="start">ابدأ الاختبار</button>
+    </div>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="card">
+      <div class="qhead"><span class="qnum" id="qn"></span><span class="pill" id="qs"></span></div>
+      <div class="progress"><i id="pb"></i></div>
+      <div class="drops" id="drops"></div>
+      <p class="q" id="qt"></p>
+      <div class="opts" id="qo"></div>
+      <div class="row" style="margin-top:14px;justify-content:space-between">
+        <button class="btn ghost" id="prev">السابق</button>
+        <button class="btn" id="next" disabled>التالي</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card" style="text-align:center">
+      <p style="margin:0">درجتك في بطاقة الدخول</p>
+      <div class="score"><span id="sc">0</span><small style="font-size:28px">/100</small></div>
+      <p id="who" style="margin:.2em 0"></p>
+    </div>
+    <div class="path" id="pathBox"><img id="pimg" alt=""><div><h2 id="ptitle"></h2><p id="pdesc" style="margin:.3em 0 0"></p></div></div>
+    <div class="ghaith"><img src="assets/img/ghaith-celebrate.webp" alt="">
+      <div class="bubble"><div class="line" id="pmsg"></div></div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <a class="btn" id="go">اذهب إلى مسارك الآن</a>
+        <span id="cd" class="pill"></span>
+      </div>
+      <button class="btn ghost" id="stay" style="margin-top:10px">أوقف الانتقال التلقائي</button>
+    </div>
+    <div class="card">
+      <h3>نتيجتك في كل مهارة</h3>
+      <div class="scroll"><table><thead><tr><th>المهارة</th><th>صحيحة</th><th>الإتقان</th></tr></thead><tbody id="sk"></tbody></table></div>
+    </div>
+    <div class="card">
+      <h3>المسارات الأخرى وغرفة التحكم</h3>
+      <div class="nav">
+        <a class="n-drop" href="drop.html">ورشة القطرة<small>أقل من 25</small></a>
+        <a class="n-heat" href="heat.html">مختبر الحرارة<small>من 25 إلى 75</small></a>
+        <a class="n-storm" href="storm.html">برج العواصف<small>أكثر من 75</small></a>
+        <a class="n-control" href="control.html">غرفة التحكم<small>نشاط الهدف (WebAR)</small></a>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn ghost" id="again">أعد الاختبار</button><a class="btn ghost" href="index.html">العودة إلى الكتاب وروابطه</a></div>
+    </div>
+  </section>
+  <p class="foot">درس «الغيوم والهطل» — علوم الصف الخامس — إعداد: سجاد علي رضي — TCIT419</p>
+</div>
+<script src="assets/ghaith.js"></script>
+<script>
+{
+const SK={'م1':'يميّز حالات الماء الثلاث','م2':'يميّز بين عمليات تحوّل الماء','م3':'يحدد أن الماء يتجمد عند صفر سيليزية','م4':'يحدد حالة الماء عند درجة حرارة معطاة','م5':'يقرأ درجة الحرارة من مقياس الحرارة','م6':'يقارن بين درجتي حرارة','م7':'يعرّف الرطوبة','م8':'يوضح كيف تتكوّن الغيوم'};
+const Q=[
+['م1','الجليد هو الماء في الحالة:',['السائلة','الصلبة','الغازية','الرطبة'],1],
+['م1','بخار الماء هو الماء في الحالة:',['الصلبة','السائلة','الغازية','المتجمدة'],2],
+['م3','يتجمد الماء عند درجة حرارة:',['100 سيليزية','50 سيليزية','10 سيليزية','صفر سيليزية'],3],
+['م5','الأداة التي نقيس بها درجة حرارة الهواء هي:',['البارومتر','مقياس الحرارة','مقياس المطر','الأنيمومتر'],1],
+['م7','الرطوبة هي:',['كمية بخار الماء في الهواء','سرعة الرياح','وزن الهواء','درجة حرارة الهواء'],0],
+['م2','تحوّل الماء السائل إلى بخار ماء يسمى:',['التجمد','التكاثف','التبخر','الانصهار'],2],
+['م1','أيّ مما يأتي مثال على الماء في الحالة السائلة؟',['مكعبات الثلج','ماء البحر','حبات البَرَد','بخار الماء في الهواء'],1],
+['م3','عند أي درجة يمكن أن يتحول ماء البركة إلى جليد؟',['30 سيليزية','15 سيليزية','5 سيليزية','صفر سيليزية'],3],
+['م5','يقف سائل مقياس الحرارة في منتصف المسافة بين التدريجين 20 و30. ما درجة الحرارة؟',['20','25','30','35'],1],
+['م2','تحوّل بخار الماء إلى قطرات ماء عندما يبرد يسمى:',['التبخر','التكاثف','الانصهار','التجمد'],1],
+['م8','تتكوّن الغيمة من:',['دخان','قطرات ماء صغيرة أو بلورات جليد','غبار','غازات ملونة'],1],
+['م7','أيّ الأماكن هواؤها أكثر رطوبة في العادة؟',['ساحل البحر','صحراء جافة','داخل فرن الخبز','غرفة فيها جهاز لتجفيف الهواء'],0],
+['م6','أيّ الهواءين أبرد؟',['هواء درجته 5 سيليزية','هواء درجته 15 سيليزية','متساويان','لا يمكن المقارنة'],0],
+['م4','كوب ماء في غرفة درجتها 20 سيليزية. في أي حالة يبقى الماء؟',['الصلبة','السائلة','يتحول كله إلى بخار فورًا','يتحول إلى جليد'],1],
+['م4','كوب ماء في المجمّد (الفريزر) ودرجته أقل من الصفر. ماذا يحدث بعد مدة؟',['يتبخر','يبقى سائلًا','يتجمد ويصبح جليدًا','يغلي'],2],
+['م6','درجات الحرارة: الصباح 18، الظهر 32، المساء 24. متى كان الجو أدفأ؟',['الصباح','الظهر','المساء','متساوية'],1],
+['م2','تظهر قطرات ماء على السطح الخارجي لكوب عصير بارد بسبب:',['تبخر العصير','تكاثف بخار الماء الموجود في الهواء','تسرّب العصير','انصهار الكوب'],1],
+['م4','قطعة جليد في غرفة درجتها 25 سيليزية. ماذا يحدث لها؟',['تبقى جليدًا','تنصهر وتتحول إلى ماء سائل','تتحول إلى ثلج','يزداد حجمها'],1],
+['م8','تتكوّن الغيوم عندما:',['يرتفع الهواء المحمّل ببخار الماء إلى أعلى فيبرد ويتكاثف','يسخن الهواء قرب سطح الأرض فقط','تهب الرياح فوق الصحراء','يتبخر الماء من الغيوم'],0],
+['م8','في يوم رطب ارتفع هواء دافئ إلى الأعلى. الترتيب الصحيح لما يحدث:',['تتكوّن الغيمة ← يبرد الهواء ← يتكاثف بخار الماء','يبرد الهواء ← يتكاثف بخار الماء ← تتكوّن الغيمة','يتكاثف بخار الماء ← يسخن الهواء ← تتكوّن الغيمة','يتبخر الماء ← يتجمد الهواء ← تتكوّن الغيمة'],1]
+];
+const L='أبجد';const $=id=>document.getElementById(id);
+let i=0,ans=Array(20).fill(null),timer=null;
+const drops=$('drops');drops.innerHTML=Q.map(()=>'<i></i>').join('');
+function show(){
+  const q=Q[i];$('qn').textContent='السؤال '+(i+1)+' من 20';$('qs').textContent=q[0]+': '+SK[q[0]];
+  $('qt').textContent=q[1];$('pb').style.width=((i)/20*100)+'%';
+  $('qo').innerHTML=q[2].map((o,k)=>`<button class="opt${ans[i]===k?' sel':''}" data-k="${k}"><span class="k">${L[k]}</span><span></span></button>`).join('');
+  $('qo').querySelectorAll('.opt').forEach((b,k)=>{b.lastChild.textContent=q[2][k];b.onclick=()=>{ans[i]=k;show();}});
+  [...drops.children].forEach((d,k)=>d.classList.toggle('done',ans[k]!==null));
+  $('prev').disabled=i===0;$('next').disabled=ans[i]===null;$('next').textContent=i===19?'أنهِ الاختبار':'التالي';
+}
+$('start').onclick=()=>{$('intro').classList.add('hidden');$('quiz').classList.remove('hidden');show();window.scrollTo(0,0)};
+$('prev').onclick=()=>{if(i>0){i--;show()}};
+$('next').onclick=()=>{if(ans[i]===null)return;if(i<19){i++;show()}else finish()};
+function finish(){
+  const score=Q.reduce((s,q,k)=>s+(ans[k]===q[3]?5:0),0);
+  const per={};Q.forEach((q,k)=>{per[q[0]]=per[q[0]]||[0,0];per[q[0]][1]++;if(ans[k]===q[3])per[q[0]][0]++});
+  let p;
+  if(score<25)p={id:'drop',t:'ورشة القطرة',d:'المسار الأول (أقل من 25): نبني معًا أساسيات حالات الماء وتحولاتها ومقياس الحرارة.',img:'ghaith-point',m:'درجتك '+score+'. سنبدأ من ورشة القطرة؛ هناك نلعب ونرتّب رحلة القطرة خطوة خطوة حتى تصبح خبيرًا في حالات الماء.'};
+  else if(score<=75)p={id:'heat',t:'مختبر الحرارة',d:'المسار الثاني (من 25 إلى 75): نربط درجة الحرارة بحالة الماء ونكتشف كيف تتكوّن الغيمة.',img:'ghaith-surprised',m:'درجتك '+score+'. أحسنت! مكانك مختبر الحرارة؛ سنجرّب بالنماذج ثلاثية الأبعاد كيف تغيّر الحرارة حالة الماء وكيف تولد الغيمة.'};
+  else p={id:'storm',t:'برج العواصف',d:'المسار الثالث (أكثر من 75): تحديات إثرائية في قياس المطر والمنخفض الجوي.',img:'ghaith-celebrate',m:'درجتك '+score+'. رائع جدًا! أنت جاهز لبرج العواصف؛ ستقوم بجولة 360 درجة وتحل تحديات خبراء الأرصاد.'};
+  Ghaith.store('test',{score,path:p.id,per,at:Date.now(),name:$('nm').value.trim()});
+  $('quiz').classList.add('hidden');$('result').classList.remove('hidden');window.scrollTo(0,0);
+  let n=0;const st=setInterval(()=>{n=Math.min(score,n+1);$('sc').textContent=n;if(n>=score)clearInterval(st)},18);
+  $('who').textContent=($('nm').value.trim()?$('nm').value.trim()+'، ':'')+'إجاباتك الصحيحة: '+(score/5)+' من 20';
+  $('pathBox').className='path p-'+p.id;$('pimg').src='assets/img/'+p.img+'.webp';$('ptitle').textContent='مسارك: '+p.t;$('pdesc').textContent=p.d;
+  $('pmsg').textContent=p.m;$('go').href=p.id+'.html';
+  $('sk').innerHTML=Object.keys(SK).map(k=>{const v=per[k]||[0,0];const pc=Math.round(v[0]/v[1]*100);return `<tr><td>${k}: ${SK[k]}</td><td>${v[0]} من ${v[1]}</td><td><div class="bar"><i style="width:${pc}%"></i></div></td></tr>`}).join('');
+  Ghaith.wire();Ghaith.speak(p.m);
+  let c=12;$('cd').textContent='الانتقال بعد '+c+' ثانية';
+  timer=setInterval(()=>{c--;$('cd').textContent='الانتقال بعد '+c+' ثانية';if(c<=0){clearInterval(timer);location.href=p.id+'.html'}},1000);
+}
+$('stay').onclick=()=>{clearInterval(timer);$('cd').textContent='توقف الانتقال التلقائي';};
+$('again').onclick=()=>{clearInterval(timer);ans=Array(20).fill(null);i=0;$('result').classList.add('hidden');$('quiz').classList.remove('hidden');show()};
+}
+</script>
+</body>
+</html>

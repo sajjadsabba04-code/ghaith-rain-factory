@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقييم ورشة القطرة</title>
+<meta name="description" content="تقييم المسار الأول: 5 أسئلة في حالات الماء وتحولاته ودرجة التجمد وقراءة مقياس الحرارة، مع تغذية راجعة فورية.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="drop">
+<div class="wrap">
+  <div class="top"><a class="brand" href="index.html"><img src="assets/img/ghaith-icon.webp" alt="">مصنع الهطل</a><span class="pill">تقييم المسار الأول</span></div>
+  <div class="hero" style="background-image:url(assets/img/hero-drop.webp);min-height:180px">
+    <div class="shade"></div><div class="txt"><h1>تقييم ورشة القطرة</h1><p>5 أسئلة مع تغذية راجعة فورية</p></div>
+    <img class="g" src="assets/img/ghaith-clipboard.webp" alt="غيث يحمل لوحة الكتابة">
+  </div>
+  <div class="ghaith"><img src="assets/img/ghaith-thumbs.webp" alt=""><div class="bubble"><div class="line">جاء وقت التحقق! أجب عن خمسة أسئلة. بعد كل إجابة سأخبرك فورًا إن كانت صحيحة ولماذا.</div></div></div>
+  <section id="qz" class="card">
+    <div class="row" style="justify-content:space-between"><b id="qn"></b><span class="pill" id="qs"></span></div>
+    <div class="progress" style="margin:8px 0 12px"><i id="pb"></i></div>
+    <div class="q" id="qt"></div>
+    <div class="opts" id="qo"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <button class="btn hidden" id="nx" style="margin-top:12px">السؤال التالي</button>
+  </section>
+  <section id="res" class="hidden">
+    <div class="card" style="text-align:center">
+      <img id="rg" alt="" style="width:110px">
+      <h2 style="margin:.2em 0">نتيجتك: <span id="rs"></span> (<span id="rp"></span>)</h2>
+      <div class="stars" id="rst"></div>
+    </div>
+    <div class="ghaith"><img src="assets/img/ghaith-point.webp" alt=""><div class="bubble"><div class="line" id="rm"></div></div></div>
+    <div class="card"><h3>مراجعة سريعة</h3><ul id="rlist"></ul>
+      <div class="row"><a class="btn" id="rnext"></a><button class="btn ghost" id="again">أعد التقييم</button></div></div>
+  </section>
+  <div class="card"><h3>انتقل داخل المصنع</h3><div class="nav"><a class="n-heat" href="heat.html">مختبر الحرارة<small>المسار الثاني</small></a><a class="n-storm" href="storm.html">برج العواصف<small>المسار الثالث</small></a><a class="n-control" href="control.html">غرفة التحكم<small>نشاط الهدف WebAR</small></a><a class="n-drop" href="drop.html">ورشة القطرة<small>المسار الأول</small></a><a class="n-book" href="index.html">روابط الدرس<small>العودة إلى الكتاب</small></a></div></div>
+  <p class="foot">درس «الغيوم والهطل» — علوم الصف الخامس — إعداد: سجاد علي رضي — TCIT419</p>
+</div>
+<script src="assets/ghaith.js"></script>
+<script>window.QUIZ={"id": "dropQuiz", "pass": 4, "qs": [{"s": "م1: حالات الماء", "q": "أيّ مما يأتي هو الماء في الحالة الغازية؟", "o": ["حبة بَرَد", "بخار الماء", "ماء النهر", "مكعب ثلج"], "a": 1, "why": "بخار الماء غاز ينتشر في الهواء ولا نراه، أما البَرَد ومكعب الثلج فصلب، وماء النهر سائل."}, {"s": "م2: تحولات الماء", "q": "وضعنا كوب ماء في المجمّد فأصبح جليدًا. ماذا نسمي هذا التحوّل؟", "o": ["التبخر", "التجمد", "التكاثف", "الانصهار"], "a": 1, "why": "تحوّل الماء السائل إلى جليد صلب بسبب البرودة يسمى التجمد."}, {"s": "م2: تحولات الماء", "q": "جفّت الملابس المبللة المنشورة تحت الشمس. ماذا حدث للماء الذي فيها؟", "o": ["تكاثف", "تبخر", "تجمد", "انصهر"], "a": 1, "why": "الحرارة حوّلت الماء السائل في الملابس إلى بخار ماء، وهذا هو التبخر."}, {"s": "م3: درجة التجمد", "q": "عند أيّ درجة حرارة يبدأ الماء بالتجمد؟", "o": ["صفر سيليزية", "10 سيليزية", "25 سيليزية", "100 سيليزية"], "a": 0, "why": "الماء يتجمد عند صفر سيليزية؛ تحت الصفر يكون جليدًا."}, {"s": "م5: قراءة المقياس", "q": "كم درجة الحرارة التي يقرؤها هذا المقياس؟<svg viewBox=\"0 0 120 300\" width=\"110\" style=\"display:block;margin:8px auto\" role=\"img\" aria-label=\"مقياس حرارة\"><rect x=\"48\" y=\"20\" width=\"24\" height=\"240\" rx=\"12\" fill=\"#fff\" stroke=\"#8fb4cc\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"268\" r=\"20\" fill=\"#e24b3b\"/><rect x=\"54\" y=\"90\" width=\"12\" height=\"172\" fill=\"#e24b3b\"/><line x1=\"24\" x2=\"46\" y1=\"250\" y2=\"250\" stroke=\"#13466f\" stroke-width=\"2.5\"/><text x=\"20\" y=\"255\" font-size=\"13\" text-anchor=\"end\" fill=\"#13466f\" font-family=\"Tajawal\" font-weight=\"700\">-10</text><line x1=\"30\" x2=\"46\" y1=\"230\" y2=\"230\" stroke=\"#13466f\" stroke-width=\"1.5\"/><line x1=\"24\" x2=\"46\" y1=\"210\" y2=\"210\" stroke=\"#13466f\" stroke-width=\"2.5\"/><text x=\"20\" y=\"215\" font-size=\"13\" text-anchor=\"end\" fill=\"#13466f\" font-family=\"Tajawal\" font-weight=\"700\">0</text><line x1=\"30\" x2=\"46\" y1=\"190\" y2=\"190\" stroke=\"#13466f\" stroke-width=\"1.5\"/><line x1=\"24\" x2=\"46\" y1=\"170\" y2=\"170\" stroke=\"#13466f\" stroke-width=\"2.5\"/><text x=\"20\" y=\"175\" font-size=\"13\" text-anchor=\"end\" fill=\"#13466f\" font-family=\"Tajawal\" font-weight=\"700\">10</text><line x1=\"30\" x2=\"46\" y1=\"150\" y2=\"150\" stroke=\"#13466f\" stroke-width=\"1.5\"/><line x1=\"24\" x2=\"46\" y1=\"130\" y2=\"130\" stroke=\"#13466f\" stroke-width=\"2.5\"/><text x=\"20\" y=\"135\" font-size=\"13\" text-anchor=\"end\" fill=\"#13466f\" font-family=\"Tajawal\" font-weight=\"700\">20</text><line x1=\"30\" x2=\"46\" y1=\"110\" y2=\"110\" stroke=\"#13466f\" stroke-width=\"1.5\"/><line x1=\"24\" x2=\"46\" y1=\"90\" y2=\"90\" stroke=\"#13466f\" stroke-width=\"2.5\"/><text x=\"20\" y=\"95\" font-size=\"13\" text-anchor=\"end\" fill=\"#13466f\" font-family=\"Tajawal\" font-weight=\"700\">30</text><line x1=\"30\" x2=\"46\" y1=\"70\" y2=\"70\" stroke=\"#13466f\" stroke-width=\"1.5\"/><line x1=\"24\" x2=\"46\" y1=\"50\" y2=\"50\" stroke=\"#13466f\" stroke-width=\"2.5\"/><text x=\"20\" y=\"55\" font-size=\"13\" text-anchor=\"end\" fill=\"#13466f\" font-family=\"Tajawal\" font-weight=\"700\">40</text></svg>", "o": ["20 سيليزية", "25 سيليزية", "30 سيليزية", "35 سيليزية"], "a": 2, "why": "السائل الأحمر يقف عند الخط المكتوب بجانبه الرقم 30."}], "passMsg": "أحسنت يا متدرّب! أتقنت أساسيات الورشة. الآن أنت جاهز لغرفة التحكم لتقارن أنواع الهطل، ويمكنك أيضًا زيارة مختبر الحرارة.", "failMsg": "لا بأس، التعلم خطوات. ارجع إلى ورشة القطرة والعب المحطات مرة أخرى، ثم أعد التقييم.", "nextOk": "control.html", "nextOkTxt": "انتقل إلى غرفة التحكم", "nextNo": "drop.html", "nextNoTxt": "ارجع إلى ورشة القطرة"};</script>
+<script src="assets/quiz.js"></script>
+</body>
+</html>

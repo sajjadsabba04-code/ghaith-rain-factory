@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقييم مختبر الحرارة</title>
+<meta name="description" content="تقييم المسار الثاني: 6 أسئلة في حالة الماء ودرجة الحرارة والرطوبة وتكوّن الغيوم، مع تغذية راجعة فورية.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="heat">
+<div class="wrap">
+  <div class="top"><a class="brand" href="index.html"><img src="assets/img/ghaith-icon.webp" alt="">مصنع الهطل</a><span class="pill">تقييم المسار الثاني</span></div>
+  <div class="hero" style="background-image:url(assets/img/hero-heat.webp);min-height:180px">
+    <div class="shade"></div><div class="txt"><h1>تقييم مختبر الحرارة</h1><p>6 أسئلة مع تغذية راجعة فورية</p></div>
+    <img class="g" src="assets/img/ghaith-clipboard.webp" alt="غيث يحمل لوحة الكتابة">
+  </div>
+  <div class="ghaith"><img src="assets/img/ghaith-thumbs.webp" alt=""><div class="bubble"><div class="line">لنتحقق مما اكتشفته في المختبر. ستة أسئلة، وبعد كل سؤال تغذية راجعة فورية.</div></div></div>
+  <section id="qz" class="card">
+    <div class="row" style="justify-content:space-between"><b id="qn"></b><span class="pill" id="qs"></span></div>
+    <div class="progress" style="margin:8px 0 12px"><i id="pb"></i></div>
+    <div class="q" id="qt"></div>
+    <div class="opts" id="qo"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <button class="btn hidden" id="nx" style="margin-top:12px">السؤال التالي</button>
+  </section>
+  <section id="res" class="hidden">
+    <div class="card" style="text-align:center">
+      <img id="rg" alt="" style="width:110px">
+      <h2 style="margin:.2em 0">نتيجتك: <span id="rs"></span> (<span id="rp"></span>)</h2>
+      <div class="stars" id="rst"></div>
+    </div>
+    <div class="ghaith"><img src="assets/img/ghaith-point.webp" alt=""><div class="bubble"><div class="line" id="rm"></div></div></div>
+    <div class="card"><h3>مراجعة سريعة</h3><ul id="rlist"></ul>
+      <div class="row"><a class="btn" id="rnext"></a><button class="btn ghost" id="again">أعد التقييم</button></div></div>
+  </section>
+  <div class="card"><h3>انتقل داخل المصنع</h3><div class="nav"><a class="n-drop" href="drop.html">ورشة القطرة<small>المسار الأول</small></a><a class="n-storm" href="storm.html">برج العواصف<small>المسار الثالث</small></a><a class="n-control" href="control.html">غرفة التحكم<small>نشاط الهدف WebAR</small></a><a class="n-heat" href="heat.html">مختبر الحرارة<small>المسار الثاني</small></a><a class="n-book" href="index.html">روابط الدرس<small>العودة إلى الكتاب</small></a></div></div>
+  <p class="foot">درس «الغيوم والهطل» — علوم الصف الخامس — إعداد: سجاد علي رضي — TCIT419</p>
+</div>
+<script src="assets/ghaith.js"></script>
+<script>window.QUIZ={"id": "heatQuiz", "pass": 5, "qs": [{"s": "م4: حالة الماء", "q": "ماء درجة حرارته 5 تحت الصفر (-5 سيليزية). في أي حالة يكون؟", "o": ["سائل", "جليد صلب", "بخار", "يغلي"], "a": 1, "why": "-5 أقل من درجة تجمد الماء (صفر)، فيكون الماء جليدًا صلبًا."}, {"s": "م4: حالة الماء", "q": "ماء في كوب درجة حرارته 12 سيليزية. في أي حالة يكون؟", "o": ["جليد", "سائل", "بلورات ثلج", "بَرَد"], "a": 1, "why": "12 أعلى من الصفر، فيبقى الماء سائلًا."}, {"s": "م6: المقارنة", "q": "أيّ الهواءين أبرد: هواء درجته 8 سيليزية أم هواء درجته -2 سيليزية؟", "o": ["هواء درجته 8", "هواء درجته -2", "متساويان", "لا يمكن المقارنة"], "a": 1, "why": "-2 أقل من 8، والدرجة الأقل أبرد. و-2 تحت الصفر أيضًا."}, {"s": "م7: الرطوبة", "q": "لماذا تكون الرطوبة فوق ساحل البحر أكبر منها فوق الصحراء الجافة؟", "o": ["لأن هواء الساحل فيه كمية أكبر من بخار الماء", "لأن هواء الساحل أثقل", "لأن الصحراء فيها غيوم أكثر", "لأن الرياح لا تهب على الساحل"], "a": 0, "why": "الرطوبة هي كمية بخار الماء في الهواء، والماء يتبخر من البحر فيزيد بخار الماء في هواء الساحل."}, {"s": "م8: تكوّن الغيوم", "q": "ما الترتيب الصحيح لتكوّن الغيمة؟", "o": ["يتكاثف بخار الماء ← يرتفع الهواء ← يبرد", "يرتفع الهواء الرطب ← يبرد ← يتكاثف بخار الماء ← تتكوّن الغيمة", "يبرد الهواء ← يتبخر ← يهبط", "تتكوّن الغيمة ← يرتفع الهواء ← يبرد"], "a": 1, "why": "الهواء الرطب يرتفع إلى أعلى فيبرد، فيتكاثف بخار الماء على شكل قطرات صغيرة تكوّن الغيمة."}, {"s": "م8 + م7: تفسير", "q": "في آلة صنع الغيمة تكوّنت غيمة كبيرة فوق الساحل، ولم تتكوّن غيمة تقريبًا فوق الصحراء الجافة. ما التفسير؟", "o": ["لأن الشمس لا تسخّن الصحراء", "لأن هواء الساحل فيه بخار ماء أكثر يتكاثف عندما يرتفع ويبرد", "لأن هواء الصحراء لا يرتفع أبدًا", "لأن الغيوم تتكوّن من الغبار"], "a": 1, "why": "الغيمة تحتاج بخار ماء يتكاثف؛ والهواء الرطب فوق الساحل فيه بخار ماء أكثر بكثير من هواء الصحراء الجاف."}], "passMsg": "رائع! أتقنت مهارات مختبر الحرارة. انطلق الآن إلى غرفة التحكم لتقارن بين أنواع الهطل الأربعة بالواقع المعزز.", "failMsg": "اقتربت! ارجع إلى مختبر الحرارة وكرّر التجربتين مع تغيير متغير واحد في كل مرة، ثم أعد التقييم.", "nextOk": "control.html", "nextOkTxt": "انتقل إلى غرفة التحكم", "nextNo": "heat.html", "nextNoTxt": "ارجع إلى مختبر الحرارة"};</script>
+<script src="assets/quiz.js"></script>
+</body>
+</html>

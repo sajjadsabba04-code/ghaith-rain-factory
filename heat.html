@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر الحرارة — تجارب ثلاثية الأبعاد</title>
+<meta name="description" content="مختبر ثلاثي الأبعاد: تجربة الكوبين لحالة الماء ودرجة الحرارة، وآلة صنع الغيمة للرطوبة وتكوّن الغيوم، مع نموذج واقع معزز. المسار الثاني لدرس الغيوم والهطل.">
+<link rel="stylesheet" href="assets/style.css">
+<script type="module" src="assets/lib/model-viewer.min.js"></script>
+<style>
+.stage{position:relative;height:340px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#fff4e6,#ffe0bf);box-shadow:inset 0 0 0 2px #ffd3a6;touch-action:none}
+.stage canvas{display:block;width:100%;height:100%}
+.lbl{position:absolute;top:10px;background:#fff;border-radius:12px;padding:4px 10px;font-weight:800;box-shadow:var(--shadow);font-size:15px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.ctl label{display:block;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--accent);height:34px}
+.mission{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-radius:14px;background:#fff7ee;margin:6px 0;border:2px solid #ffe0bf}
+.mission .ck{flex:none;width:28px;height:28px;border-radius:50%;border:3px solid #f2b57a;display:grid;place-items:center;font-weight:900;color:#fff}
+.mission.ok{background:#e9f8ef;border-color:#b9e6cb}.mission.ok .ck{background:var(--ok);border-color:var(--ok)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.steps span{padding:6px 12px;border-radius:999px;background:#f1f1f1;color:#777;font-weight:700;transition:.3s}
+.steps span.on{background:var(--accent);color:#fff}
+model-viewer{width:100%;height:360px;border-radius:20px;background:radial-gradient(#fff,#ffe6cc)}
+.arbtn{position:absolute;bottom:12px;inset-inline-start:12px}
+.cmp{font:800 20px 'Baloo Bhaijaan 2';text-align:center;margin-top:8px;color:var(--deep)}
+</style>
+</head>
+<body class="heat">
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="index.html"><img src="assets/img/ghaith-icon.webp" alt="">مصنع الهطل</a>
+    <span class="pill">المسار الثاني: من 25 إلى 75</span>
+  </div>
+  <div class="hero" style="background-image:url(assets/img/hero-heat.webp)">
+    <div class="shade"></div>
+    <div class="txt"><h1>مختبر الحرارة</h1><p>تجارب ثلاثية الأبعاد: الحرارة تغيّر حالة الماء وتصنع الغيمة</p></div>
+    <img class="g" src="assets/img/ghaith-surprised.webp" alt="غيث متفاجئ يحمل المحرار الذكي">
+  </div>
+  <div class="ghaith"><img src="assets/img/ghaith-think.webp" alt="">
+    <div class="bubble"><div class="line">أهلًا في مختبر الحرارة! سؤالي اليوم: ليش يكون الماء جليدًا مرة وسائلًا مرة؟ وليش تظهر الغيوم في السماء؟ سنستقصي معًا: نتوقع أولًا، ثم نجرب بالنموذج ثلاثي الأبعاد، ثم نفسّر ما رأينا.</div></div>
+  </div>
+
+  <div class="card">
+    <h2>التجربة 1: الكوبان العجيبان <span class="pill">م4 + م6</span></h2>
+    <p><b>توقّع أولًا:</b> ماذا يحدث للماء إذا انخفضت درجة الحرارة إلى أقل من الصفر؟ ثم حرّك المقياسين ونفّذ المهمات. اسحب داخل المشهد لتدويره.</p>
+    <div class="stage" id="lab1"><span class="lbl" id="la" style="inset-inline-start:10px"></span><span class="lbl" id="lb" style="inset-inline-end:10px"></span></div>
+    <div class="ctl">
+      <label>درجة حرارة الكوب (أ): <span id="va"></span> سيليزية<input type="range" id="ta" min="-10" max="40" value="20" aria-label="حرارة الكوب أ"></label>
+      <label>درجة حرارة الكوب (ب): <span id="vb"></span> سيليزية<input type="range" id="tb" min="-10" max="40" value="5" aria-label="حرارة الكوب ب"></label>
+    </div>
+    <p class="cmp" id="cmp"></p>
+    <div id="ms1"></div>
+  </div>
+
+  <div class="card">
+    <h2>التجربة 2: آلة صنع الغيمة <span class="pill">م7 + م8</span></h2>
+    <p><b>توقّع:</b> هل تتكوّن غيمة فوق الصحراء الجافة كما تتكوّن فوق ساحل البحر؟ اختر المكان، ثم شغّل الشمس وراقب الهواء.</p>
+    <div class="stage" id="lab2" style="background:linear-gradient(180deg,#9fd3f3,#e8f6ff)"><span class="lbl" id="hum" style="inset-inline-start:10px"></span><span class="lbl" id="cl" style="inset-inline-end:10px"></span></div>
+    <div class="steps" id="steps"><span>1. يسخن الهواء ويرتفع</span><span>2. يبرد في الأعلى</span><span>3. يتكاثف بخار الماء</span><span>4. تتكوّن الغيمة</span></div>
+    <div class="ctl">
+      <label>الرطوبة (كمية بخار الماء في الهواء): <span id="hv"></span>%<input type="range" id="hs" min="0" max="100" value="80" aria-label="الرطوبة"></label>
+      <div class="row"><button class="btn ghost" id="coast">ساحل البحر</button><button class="btn ghost" id="desert">صحراء جافة</button></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="sun">شغّل الشمس</button><button class="btn ghost" id="rst">ابدأ من جديد</button></div>
+    <div id="ms2"></div>
+  </div>
+
+  <div class="card">
+    <h2>آلة صنع الغيمة في غرفتك (واقع معزز)</h2>
+    <p>على الجوال: اضغط زر «شاهدها في غرفتك» ووجّه الكاميرا إلى الطاولة لتظهر الآلة أمامك وتتحرك فيها فقاعات الهواء الصاعدة. على الحاسوب: اسحب لتدوير النموذج.</p>
+    <div style="position:relative">
+      <model-viewer src="models/cloudmaker.glb" alt="نموذج آلة صنع الغيمة: أرض دافئة وبحر وفقاعات هواء ترتفع وغيمة" ar ar-modes="webxr scene-viewer quick-look" camera-controls autoplay auto-rotate shadow-intensity="1" ar-scale="auto" touch-action="pan-y">
+        <button slot="ar-button" class="btn arbtn">شاهدها في غرفتك</button>
+      </model-viewer>
+    </div>
+  </div>
+
+  <div class="tip"><b>نصيحة من غيث:</b> كلما زاد بخار الماء في الهواء (الرطوبة) زادت فرصة تكوّن الغيوم عندما يرتفع الهواء ويبرد. والماء فوق الصفر سائل، وتحته جليد.</div>
+
+  <div class="card">
+    <h2>ماذا سأتعلم في المختبر؟</h2>
+    <div class="scroll"><table>
+      <tr><th>الرمز</th><th>المهارة</th><th>ما سأتعلمه</th></tr>
+      <tr><td>م4</td><td>يحدد حالة الماء عند درجة حرارة معطاة</td><td>فوق الصفر سائل، وتحت الصفر جليد</td></tr>
+      <tr><td>م6</td><td>يقارن بين درجتي حرارة</td><td>الأعلى أدفأ والأقل أبرد، والمقارنة بالصفر</td></tr>
+      <tr><td>م7</td><td>يعرّف الرطوبة</td><td>بخار الماء في الهواء، وأين تزيد وأين تقل</td></tr>
+      <tr><td>م8</td><td>يوضح كيف تتكوّن الغيوم</td><td>يرتفع الهواء ← يبرد ← يتكاثف بخار الماء ← تتكوّن الغيمة</td></tr>
+    </table></div>
+  </div>
+
+  <details class="card"><summary><b>للمعلم والتلميذ: الاستراتيجية والأدوار</b></summary>
+    <p><b>الاستراتيجية:</b> الاستقصاء الموجّه (توقّع ← لاحظ ← فسّر) باستخدام نماذج ثلاثية الأبعاد ونموذج واقع معزز.</p>
+    <p><b>دور المعلم:</b> يطرح سؤال الاستقصاء، ويطلب من التلاميذ كتابة توقعاتهم قبل التجربة، ويوجّههم إلى تغيير متغير واحد في كل مرة، ويسأل «لماذا؟» بعد كل ملاحظة، ثم يجمع التفسيرات ويصحح المفاهيم الخاطئة.</p>
+    <p><b>دور التلميذ:</b> يتوقع، ثم يحرّك المقاييس ويلاحظ تغير حالة الماء وتكوّن الغيمة، وينفذ المهمات، ويفسّر ما رآه بلغته، ثم يحل تقييم المختبر.</p>
+  </details>
+
+  <div class="card">
+    <h3>انتقل داخل المصنع</h3>
+    <div class="nav">
+      <a class="n-heat" href="heat-quiz.html">تقييم مختبر الحرارة<small>6 أسئلة بتغذية راجعة</small></a>
+      <a class="n-drop" href="drop.html">ورشة القطرة<small>المسار الأول</small></a>
+      <a class="n-storm" href="storm.html">برج العواصف<small>المسار الثالث</small></a>
+      <a class="n-control" href="control.html">غرفة التحكم<small>نشاط الهدف WebAR</small></a>
+      <a class="n-book" href="index.html">روابط الدرس<small>العودة إلى الكتاب</small></a>
+    </div>
+  </div>
+  <p class="foot">درس «الغيوم والهطل» — علوم الصف الخامس — إعداد: سجاد علي رضي — TCIT419</p>
+</div>
+<script src="assets/lib/three.min.js"></script>
+<script src="assets/lib/OrbitControls.js"></script>
+<script src="assets/ghaith.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+function mk(el,camPos){const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));el.prepend(r.domElement);
+  const s=new THREE.Scene();const c=new THREE.PerspectiveCamera(40,1,.1,100);c.position.set(...camPos);
+  s.add(new THREE.HemisphereLight(0xffffff,0xbbccdd,.9));const d=new THREE.DirectionalLight(0xffffff,.7);d.position.set(3,6,4);s.add(d);
+  const oc=new THREE.OrbitControls(c,r.domElement);oc.enablePan=false;oc.enableZoom=false;oc.target.set(0,1,0);oc.maxPolarAngle=1.45;
+  const fit=()=>{const w=el.clientWidth,h=el.clientHeight;r.setSize(w,h,false);c.aspect=w/h;c.updateProjectionMatrix()};new ResizeObserver(fit).observe(el);fit();
+  return{r,s,c,oc}}
+// التجربة 1
+const A=mk($('lab1'),[0,2.4,5.2]);
+const bench=new THREE.Mesh(new THREE.BoxGeometry(6,.3,2.4),new THREE.MeshStandardMaterial({color:0xc98d55,roughness:.8}));bench.position.y=-.15;A.s.add(bench);
+function cup(x){const g=new THREE.Group();g.position.x=x;
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(.62,.55,1.7,32,1,true),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.25,roughness:.05,side:THREE.DoubleSide})));
+  g.children[0].position.y=.85;
+  const liq=new THREE.Mesh(new THREE.CylinderGeometry(.58,.53,1.1,32),new THREE.MeshStandardMaterial({color:0x3fa7e0,transparent:true,opacity:.8,roughness:.1}));liq.position.y=.56;g.add(liq);
+  const ig=new THREE.BoxGeometry(.85,.85,.85,3,3,3);const p=ig.attributes.position;for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)*(1+Math.random()*.06),p.getY(i)*(1+Math.random()*.06),p.getZ(i)*(1+Math.random()*.06));ig.computeVertexNormals();
+  const ice=new THREE.Mesh(ig,new THREE.MeshPhysicalMaterial({color:0xdff4ff,transparent:true,opacity:.92,roughness:.15}));ice.position.y=.5;g.add(ice);
+  const tube=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,1.8,16),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.5}));tube.position.set(.85,1.1,0);g.add(tube);
+  const fill=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,1,16),new THREE.MeshStandardMaterial({color:0xe24b3b}));fill.position.set(.85,.2,0);g.add(fill);
+  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),new THREE.MeshStandardMaterial({color:0xe24b3b}));bulb.position.set(.85,.2,0);g.add(bulb);
+  A.s.add(g);return{g,liq,ice,fill,bulb}}
+const C=[cup(-1.4),cup(1.4)];
+function setCup(k,t){const o=C[k];const sol=t<0,zero=t===0;o.liq.visible=!sol;o.ice.visible=sol||zero;o.liq.scale.y=zero?.5:1;o.liq.position.y=zero?.3:.56;o.ice.position.y=zero?.95:.5;o.ice.scale.setScalar(zero?.7:1);
+  const h=Math.max(.05,(t+10)/50*1.6);o.fill.scale.y=h;o.fill.position.y=.2+h/2;const col=t<=0?0x2f7fd0:0xe24b3b;o.fill.material.color.setHex(col);o.bulb.material.color.setHex(col)}
+function state(t){return t<0?'جليد (صلب)':t===0?'يبدأ بالتجمد':'ماء سائل'}
+const M1=[['اجعل الماء في الكوب (أ) جليدًا.',()=>+$('ta').value<0],['اجعل الكوب (ب) ماءً سائلًا درجته 10 سيليزية أو أكثر.',()=>+$('tb').value>=10],['اجعل الكوب (أ) أبرد من الكوب (ب) بعشرين درجة على الأقل.',()=>+$('tb').value-+$('ta').value>=20]];
+let m1done=new Set();
+function renderM(id,M,set){$(id).innerHTML='<h3 style="margin-top:14px">مهمات المختبر</h3>'+M.map((m,i)=>`<div class="mission${set.has(i)?' ok':''}"><span class="ck">${set.has(i)?'✓':i+1}</span><span>${m[0]}</span></div>`).join('')}
+function upd1(){const a=+$('ta').value,b=+$('tb').value;$('va').textContent=a;$('vb').textContent=b;setCup(1,a);setCup(0,b);
+  $('la').textContent='(أ) '+a+'°: '+state(a);$('lb').textContent='(ب) '+b+'°: '+state(b);
+  $('cmp').textContent=a===b?'الكوبان متساويان في درجة الحرارة':(a<b?'الكوب (أ) أبرد من الكوب (ب) بفرق '+(b-a)+' درجة':'الكوب (ب) أبرد من الكوب (أ) بفرق '+(a-b)+' درجة');
+  const before=m1done.size;M1.forEach((m,i)=>{if(m[1]())m1done.add(i)});renderM('ms1',M1,m1done);
+  if(m1done.size>before){Ghaith.speak(m1done.size===3?'أحسنت! أنجزت مهمات الكوبين. الماء فوق الصفر سائل، وتحته جليد.':'مهمة صحيحة!');}}
+$('ta').oninput=$('tb').oninput=upd1;upd1();
+(function loop(){A.r.render(A.s,A.c);requestAnimationFrame(loop)})();
+// التجربة 2
+const B=mk($('lab2'),[0,3.2,8.5]);B.oc.target.set(0,2.2,0);
+const land=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,.3,48),new THREE.MeshStandardMaterial({color:0xe9c27a,roughness:.9}));land.position.y=-.15;B.s.add(land);
+const sea=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,.32,40),new THREE.MeshStandardMaterial({color:0x2e8fd0,roughness:.2}));sea.position.set(-1.6,-.14,.6);B.s.add(sea);
+const sun=new THREE.Mesh(new THREE.SphereGeometry(.45,24,16),new THREE.MeshBasicMaterial({color:0xffc23d}));sun.position.set(3,5,-2);B.s.add(sun);
+const cold=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.2,.05,48,1,true),new THREE.MeshBasicMaterial({color:0x6fb9f0,transparent:true,opacity:.35,side:THREE.DoubleSide}));cold.position.y=3.6;B.s.add(cold);
+const parcels=[],puffs=[];let on=false,acc=0,cloudSize=0,stepT=[0,0,0,0];
+const vapM=new THREE.MeshBasicMaterial({color:0x1d6fa8});
+function spawn(){const g=new THREE.Group();const m=new THREE.Mesh(new THREE.SphereGeometry(.32,18,12),new THREE.MeshStandardMaterial({color:0xff9a4d,transparent:true,opacity:.6}));g.add(m);
+  const n=Math.round(+$('hs').value/14);for(let i=0;i<n;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),vapM);d.position.set((Math.random()-.5)*.35,(Math.random()-.5)*.35,(Math.random()-.5)*.35);g.add(d)}
+  g.position.set((Math.random()-.5)*3.2,.2,(Math.random()-.5)*1.6);g.userData={n};B.s.add(g);parcels.push(g)}
+function puff(){const r=.35+Math.random()*.35;const p=new THREE.Mesh(new THREE.SphereGeometry(r,18,12),new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:0}));
+  p.position.set((Math.random()-.5)*(1.2+cloudSize*.05),4.2+Math.random()*.6,(Math.random()-.5)*1);B.s.add(p);puffs.push(p);cloudSize++}
+function light(i){stepT[i]=performance.now();}
+const warm=new THREE.Color(0xff9a4d),coolc=new THREE.Color(0x8fd0ff);
+let last=performance.now();
+(function loop2(t){const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(on){acc+=dt;if(acc>.55){acc=0;spawn()}}
+  for(let i=parcels.length-1;i>=0;i--){const g=parcels[i];g.position.y+=dt*1.1;const k=Math.min(1,g.position.y/3.6);g.children[0].material.color.copy(warm).lerp(coolc,k);light(0);if(k>.6)light(1);
+    if(g.position.y>=3.6){if(g.userData.n>=3){light(2);if(cloudSize<60){puff();if(g.userData.n>=5)puff()}light(3)}B.s.remove(g);parcels.splice(i,1)}}
+  puffs.forEach(p=>{if(p.material.opacity<.95)p.material.opacity+=dt*.8});
+  sun.material.color.setHex(on?0xffc23d:0xc9b37a);
+  const now=performance.now();document.querySelectorAll('#steps span').forEach((s,i)=>s.classList.toggle('on',now-stepT[i]<1500));
+  $('cl').textContent='حجم الغيمة: '+cloudSize;
+  B.r.render(B.s,B.c);requestAnimationFrame(loop2)})(last);
+function hum(){const h=+$('hs').value;$('hv').textContent=h;$('hum').textContent='الرطوبة '+h+'%'+(h>=60?' (هواء رطب)':h<=25?' (هواء جاف)':'')}
+$('hs').oninput=hum;hum();
+$('coast').onclick=()=>{$('hs').value=85;hum();m2.add(0);chk2()};
+$('desert').onclick=()=>{$('hs').value=10;hum();m2.add(1);chk2()};
+$('sun').onclick=()=>{on=!on;$('sun').textContent=on?'أطفئ الشمس':'شغّل الشمس';if(on)Ghaith.speak('الشمس تسخّن الأرض، فيسخن الهواء ويرتفع إلى الأعلى. راقب ماذا يحدث له.')};
+$('rst').onclick=()=>{puffs.forEach(p=>B.s.remove(p));puffs.length=0;cloudSize=0;parcels.forEach(p=>B.s.remove(p));parcels.length=0};
+const M2=[['جرّب ساحل البحر (رطوبة عالية) وشغّل الشمس.'],['جرّب الصحراء الجافة (رطوبة منخفضة) وقارن.'],['كوّن غيمة حجمها 20 على الأقل.']];const m2=new Set();
+function chk2(){if(cloudSize>=20)m2.add(2);renderM('ms2',M2,m2)}setInterval(chk2,800);chk2();
+}
+</script>
+</body>
+</html>
