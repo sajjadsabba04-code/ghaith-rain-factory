@@ -44,7 +44,7 @@
     for (var t = min; t <= max; t += 5) {
       var yy = y + 7 + (max - t) / (max - min) * hgt;
       el('line', { x1: x + 12, x2: x + (t % 10 ? 20 : 26), y1: yy, y2: yy, stroke: '#13466f', 'stroke-width': t % 10 ? 1.5 : 2.5 }, g);
-      if (labels && t % 10 === 0) { var tx = el('text', { x: x + 30, y: yy + 5, 'font-size': 14, fill: '#13466f', 'font-weight': 700, 'font-family': 'Tajawal,sans-serif' }, g); tx.textContent = t; }
+      if (labels && t % 10 === 0) { var tx = el('text', { x: x + 30, y: yy + 5, direction: 'ltr', 'text-anchor': 'start', 'font-size': 14, fill: '#13466f', 'font-weight': 700, 'font-family': 'Tajawal,sans-serif' }, g); tx.textContent = t; }
       if (t === 0) el('line', { x1: x - 26, x2: x - 12, y1: yy, y2: yy, stroke: '#2f7fd0', 'stroke-width': 3, 'stroke-dasharray': '4 3' }, g);
     }
     function set(v) {
@@ -55,7 +55,7 @@
   }
 
   // ---------- 1) محطة الفرز (م1) ----------
-  var SORT = [['مكعب ثلج', 's'], ['ماء البحر', 'l'], ['بخار الغلاية', 'g'], ['حبات البَرَد', 's'], ['عصير في كوب', 'l'], ['بخار الماء في الهواء', 'g'], ['بركة متجمدة', 's'], ['قطرة مطر', 'l'], ['بخار فوق الشاي', 'g']];
+  var SORT = [['مكعب ثلج', 's'], ['ماء البحر', 'l'], ['بخار الماء غير المرئي من فوهة الغلاية', 'g'], ['حبات البَرَد', 's'], ['عصير في كوب', 'l'], ['بخار الماء في الهواء', 'g'], ['بركة متجمدة', 's'], ['قطرة مطر', 'l'], ['الرطوبة في هواء الساحل', 'g']];
   function actSort(root) {
     var svg = $(root, 'svg.ov'), out = $(root, '.afb'), items = $(root, '.chips'), cnt = { s: 0, l: 0, g: 0 }, pick = null, done = 0, tries = 0;
     var X = { s: 208, l: 400, g: 592 }, layer = el('g', {}, svg);
@@ -243,9 +243,9 @@
     { u: .2, v: .42, t: 'نافذة العاصفة', k: 'win', info: 'غيوم رمادية كثيفة: كلما ازداد سُمك الغيمة وثقلت قطراتها، هطلت. والبَرَد يرافق العواصف الرعدية غالبًا.' },
     { u: .66, v: .64, t: 'دفتر الخبير', k: 'note', info: 'الخبير يقيس ويسجّل ثم يقرّر. افتح تحديات البرج في الصفحة التالية.' },
     { u: .8, v: .45, t: 'نافذة الصحو', k: 'sun', info: 'سماء صافية: هكذا يكون الطقس غالبًا تحت المرتفع الجوي.' },
-    { u: .71, v: .47, t: 'البارومتر', k: 'baro', info: 'البارومتر يقيس ضغط الهواء؛ انخفاضه علامة على منخفض جوي قد يحمل المطر.' }];
+    { u: .73, v: .34, t: 'البارومتر', k: 'baro', info: 'البارومتر يقيس ضغط الهواء؛ انخفاضه علامة على منخفض جوي قد يحمل المطر.' }];
   function actPano(root) {
-    var vp = $(root, '.pv'), strip = $(root, '.pstrip'), info = $(root, '.pinfo'), keys = $(root, '.pkeys'), W = 0, H = 0, off = .25, got = {}, drag = null;
+    var vp = $(root, '.pv'), strip = $(root, '.pstrip'), info = $(root, '.pinfo'), keys = $(root, '.pkeys'), W = 0, H = 0, off = .96, got = {}, drag = null;
     var rain = $(root, 'canvas'), ctx = rain && rain.getContext ? rain.getContext('2d') : null, flash = 0;
     function lay() {
       W = vp.clientWidth; H = vp.clientHeight; var IW = H * 2;
@@ -279,7 +279,7 @@
     $$(root, '.gsvg').forEach(function (s, i) { var mm = D[i];
       el('rect', { x: 20, y: 20, width: 40, height: 132, rx: 6, fill: '#f4fbff', stroke: '#6b7c99', 'stroke-width': 2 }, s);
       el('rect', { x: 22, y: 150 - mm * 5, width: 36, height: mm * 5, fill: '#5aa9e6', opacity: .85 }, s);
-      for (var t = 0; t <= 25; t++) { var yy = 150 - t * 5; el('line', { x1: t % 5 ? 50 : 44, x2: 58, y1: yy, y2: yy, stroke: '#203a5c', 'stroke-width': t % 5 ? 1 : 2 }, s); if (t % 5 === 0) { var tx = el('text', { x: 16, y: yy + 4, 'font-size': 10, 'text-anchor': 'end', fill: '#203a5c' }, s); tx.textContent = t; } }
+      for (var t = 0; t <= 25; t++) { var yy = 150 - t * 5; el('line', { x1: t % 5 ? 50 : 44, x2: 58, y1: yy, y2: yy, stroke: '#203a5c', 'stroke-width': t % 5 ? 1 : 2 }, s); if (t % 5 === 0) { var tx = el('text', { x: 16, y: yy + 4, direction: 'ltr', 'font-size': 12, 'font-weight': 700, 'text-anchor': 'end', fill: '#203a5c' }, s); tx.textContent = t; } }
     });
     $(root, '.gchk').onclick = function () { var v = $$(root, '.gin').map(function (x) { return x.value; }); var ok = v.every(function (x, i) { return x !== '' && +x === D[i]; }); var sum = +$(root, '.gsum').value === 19;
       fb($(root, '.gfb'), ok && sum, ok && sum ? 'قراءات صحيحة: 12 و0 و7، والمجموع 19 ملم. أكثر الأيام مطرًا السبت.' : (ok ? 'القراءات صحيحة؛ راجع الجمع: 12 + 0 + 7.' : 'اقرأ عند سطح الماء الأفقي، وعُدّ الخطوط من أقرب رقم مكتوب (كل خط = 1 ملم).')); };

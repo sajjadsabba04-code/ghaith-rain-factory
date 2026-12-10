@@ -104,7 +104,7 @@ const HS=[
  {u:.2,v:.42,t:'نافذة العاصفة',k:'win'},
  {u:.66,v:.64,t:'دفتر الخبير',k:'note'},
  {u:.8,v:.45,t:'نافذة الصحو',k:'sun'},
- {u:.71,v:.47,t:'البارومتر',k:'baro'}];
+ {u:.73,v:.34,t:'البارومتر',k:'baro'}];
 const got=new Set();
 HS.forEach(h=>{const b=document.createElement('button');b.className='hs';b.innerHTML='<i>+</i>'+h.t;b.onclick=()=>open(h.k);el.appendChild(b);h.el=b;h.p=dir(h.u,h.v).multiplyScalar(400)});
 function upd(){const w=el.clientWidth,hh=el.clientHeight;HS.forEach(h=>{const v=h.p.clone().project(cam);const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;h.el.style.display=vis?'flex':'none';h.el.style.right=(w-(v.x+1)/2*w)+'px';h.el.style.top=((1-v.y)/2*hh)+'px';h.el.classList.toggle('got',got.has(h.k))})}
