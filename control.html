@@ -6,17 +6,23 @@
 <title>غرفة التحكم — الواقع المعزز WebAR</title>
 <meta name="description" content="نشاط الهدف بالواقع المعزز WebAR: غيمة ثلاثية الأبعاد فوق طاولتك وأربعة مفاتيح حرارة تنتج المطر والمطر المتجمد والبَرَد والثلج، ثم بطاقات هوية الهطل للمقارنة.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/act.css">
 <script type="module" src="assets/lib/model-viewer.min.js"></script>
 <style>
-.ar-wrap{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);background:radial-gradient(circle at 50% 30%,#e9fbfb,#bfe7ea 60%,#8fcfd6)}
+.ar-wrap{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)),url(assets/img/st-control.jpg) center/cover,#e9fbfb}
 model-viewer{width:100%;height:min(62vh,470px);--poster-color:transparent}
 .arbtn{position:absolute;bottom:14px;inset-inline-start:50%;transform:translateX(50%);font-size:19px;padding:12px 26px;background:#0d8a93}
 .readout{position:absolute;top:12px;inset-inline-start:12px;inset-inline-end:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;pointer-events:none}
 .readout span{background:rgba(255,255,255,.92);border-radius:12px;padding:3px 10px;font-weight:700;font-size:13px;box-shadow:var(--shadow)}
 .levers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-.lever{border:3px solid #bfe3e5;background:#fff;border-radius:18px;padding:10px 6px;font:800 15px Tajawal;color:var(--deep);cursor:pointer;min-height:96px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.lever svg{width:34px;height:34px}
-.lever.cur{border-color:var(--accent);background:var(--accent2);box-shadow:0 0 0 4px rgba(13,138,147,.15)}
+.lever{border:3px solid #c99251;background:linear-gradient(#fffaf0,#f6e2c2);border-radius:18px;padding:8px 6px;font:700 15px Tajawal;color:#4a2a0c;cursor:pointer;min-height:96px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 4px 0 #a8692b;text-align:center;line-height:1.3}
+.lever span b{display:block;color:#8a4b16;font-size:13px}
+.lever:active{transform:translateY(3px);box-shadow:0 1px 0 #a8692b}
+.lever svg{width:52px;height:68px}
+.lever .hdl{transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform-origin:32px 64px;transform:rotate(-30deg)}
+.lever.cur .hdl{transform:rotate(30deg)}
+.lever.cur .lmp{fill:#ffd84a}
+.lever.cur{border-color:#0d8a93;background:linear-gradient(#f2fffd,#cdeeee);box-shadow:0 4px 0 #0b6f77}
 .lever.seen::after{content:"✓ شوهدت";font-size:12px;color:var(--ok)}
 .obs{background:#f2fbfb;border-radius:18px;padding:12px 14px;margin-top:12px}
 .qrbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -48,7 +54,7 @@ ol.steps li{margin:4px 0}
   <div class="card">
     <h2>الغيمة ثلاثية الأبعاد</h2>
     <div class="ar-wrap">
-      <model-viewer dir="ltr" id="mv" loading="eager" interaction-prompt="none" src="models/rain.glb" alt="غيمة ثلاثية الأبعاد ومقياس حرارة وهطل متحرك" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls autoplay shadow-intensity="1" exposure="1.1" camera-orbit="25deg 75deg 2m" camera-target="0m 0.33m 0m" field-of-view="32deg" touch-action="pan-y">
+      <model-viewer dir="ltr" id="mv" loading="eager" interaction-prompt="none" src="models/rain.glb" ios-src="models/rain.usdz" alt="غيمة ثلاثية الأبعاد ومقياس حرارة وهطل متحرك" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls autoplay shadow-intensity="1" exposure="1.1" camera-orbit="25deg 74deg 1.75m" camera-target="0m 0.3m 0m" field-of-view="32deg" touch-action="pan-y">
         <button slot="ar-button" class="btn arbtn">ضع الغيمة على طاولتك (AR)</button>
       </model-viewer>
       <div class="readout"><span id="rt"></span><span id="rl"></span></div>
@@ -57,6 +63,14 @@ ol.steps li{margin:4px 0}
     <div class="obs" id="obs"></div>
   </div>
 
+
+  <div class="card">
+    <h2>المعاينة المرسومة: الغيمة داخل حجرة المصنع</h2>
+    <p class="small">لا يعمل العرض ثلاثي الأبعاد في جهازك؟ شغّل المفاتيح هنا وراقب الهطل ومقياس الحرارة.</p>
+    <div data-act="control"><div class="stage"><img src="assets/img/st-control.jpg" alt="غرفة التحكم في مصنع الهطل"><svg xmlns="http://www.w3.org/2000/svg" class="ov" viewBox="0 0 800 450"></svg><div class="ctag"></div></div>
+    <div class="levers"><button type="button" class="lv"><svg xmlns="http://www.w3.org/2000/svg" class="lvs" viewBox="0 0 64 84" width="56" height="74" aria-hidden="true"><defs><linearGradient id="pvb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8d79a"/><stop offset=".5" stop-color="#cf9145"/><stop offset="1" stop-color="#8a5320"/></linearGradient></defs><circle class="lmp" cx="32" cy="11" r="7.5" fill="#6f6252" stroke="#5b3510" stroke-width="2.2"/><rect x="5" y="24" width="54" height="56" rx="11" fill="url(#pvb1)" stroke="#5b3510" stroke-width="2.5"/><circle cx="11" cy="30" r="2.3" fill="#5b3510"/><circle cx="53" cy="30" r="2.3" fill="#5b3510"/><circle cx="11" cy="74" r="2.3" fill="#5b3510"/><circle cx="53" cy="74" r="2.3" fill="#5b3510"/><path d="M14 58 A18 18 0 0 1 50 58" fill="none" stroke="#5b3510" stroke-width="5" stroke-linecap="round"/><path d="M14 58 A18 18 0 0 1 26 44" fill="none" stroke="#3d8fe0" stroke-width="2.4" stroke-linecap="round"/><path d="M38 44 A18 18 0 0 1 50 58" fill="none" stroke="#e2643b" stroke-width="2.4" stroke-linecap="round"/><g class="hdl" transform="rotate(-30 32 64)"><rect x="29.5" y="30" width="5" height="34" rx="2.5" fill="#e6e9ee" stroke="#4a4a4a" stroke-width="1.2"/><circle cx="32" cy="30" r="8.5" fill="#2f86e0" stroke="#2a2a2a" stroke-width="1.6"/><circle cx="29.3" cy="27.3" r="2.6" fill="#fff" opacity=".75"/></g><circle cx="32" cy="64" r="6" fill="#5b3510"/><circle cx="32" cy="64" r="2.6" fill="#f8d79a"/></svg><span class="lt"><b>المفتاح 1</b>هواء دافئ<br/>(فوق الصفر)</span></button><button type="button" class="lv"><svg xmlns="http://www.w3.org/2000/svg" class="lvs" viewBox="0 0 64 84" width="56" height="74" aria-hidden="true"><defs><linearGradient id="pvb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8d79a"/><stop offset=".5" stop-color="#cf9145"/><stop offset="1" stop-color="#8a5320"/></linearGradient></defs><circle class="lmp" cx="32" cy="11" r="7.5" fill="#6f6252" stroke="#5b3510" stroke-width="2.2"/><rect x="5" y="24" width="54" height="56" rx="11" fill="url(#pvb2)" stroke="#5b3510" stroke-width="2.5"/><circle cx="11" cy="30" r="2.3" fill="#5b3510"/><circle cx="53" cy="30" r="2.3" fill="#5b3510"/><circle cx="11" cy="74" r="2.3" fill="#5b3510"/><circle cx="53" cy="74" r="2.3" fill="#5b3510"/><path d="M14 58 A18 18 0 0 1 50 58" fill="none" stroke="#5b3510" stroke-width="5" stroke-linecap="round"/><path d="M14 58 A18 18 0 0 1 26 44" fill="none" stroke="#3d8fe0" stroke-width="2.4" stroke-linecap="round"/><path d="M38 44 A18 18 0 0 1 50 58" fill="none" stroke="#e2643b" stroke-width="2.4" stroke-linecap="round"/><g class="hdl" transform="rotate(-30 32 64)"><rect x="29.5" y="30" width="5" height="34" rx="2.5" fill="#e6e9ee" stroke="#4a4a4a" stroke-width="1.2"/><circle cx="32" cy="30" r="8.5" fill="#7cc8f2" stroke="#2a2a2a" stroke-width="1.6"/><circle cx="29.3" cy="27.3" r="2.6" fill="#fff" opacity=".75"/></g><circle cx="32" cy="64" r="6" fill="#5b3510"/><circle cx="32" cy="64" r="2.6" fill="#f8d79a"/></svg><span class="lt"><b>المفتاح 2</b>طبقة باردة<br/>قرب الأرض</span></button><button type="button" class="lv"><svg xmlns="http://www.w3.org/2000/svg" class="lvs" viewBox="0 0 64 84" width="56" height="74" aria-hidden="true"><defs><linearGradient id="pvb3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8d79a"/><stop offset=".5" stop-color="#cf9145"/><stop offset="1" stop-color="#8a5320"/></linearGradient></defs><circle class="lmp" cx="32" cy="11" r="7.5" fill="#6f6252" stroke="#5b3510" stroke-width="2.2"/><rect x="5" y="24" width="54" height="56" rx="11" fill="url(#pvb3)" stroke="#5b3510" stroke-width="2.5"/><circle cx="11" cy="30" r="2.3" fill="#5b3510"/><circle cx="53" cy="30" r="2.3" fill="#5b3510"/><circle cx="11" cy="74" r="2.3" fill="#5b3510"/><circle cx="53" cy="74" r="2.3" fill="#5b3510"/><path d="M14 58 A18 18 0 0 1 50 58" fill="none" stroke="#5b3510" stroke-width="5" stroke-linecap="round"/><path d="M14 58 A18 18 0 0 1 26 44" fill="none" stroke="#3d8fe0" stroke-width="2.4" stroke-linecap="round"/><path d="M38 44 A18 18 0 0 1 50 58" fill="none" stroke="#e2643b" stroke-width="2.4" stroke-linecap="round"/><g class="hdl" transform="rotate(-30 32 64)"><rect x="29.5" y="30" width="5" height="34" rx="2.5" fill="#e6e9ee" stroke="#4a4a4a" stroke-width="1.2"/><circle cx="32" cy="30" r="8.5" fill="#7b5bd6" stroke="#2a2a2a" stroke-width="1.6"/><circle cx="29.3" cy="27.3" r="2.6" fill="#fff" opacity=".75"/></g><circle cx="32" cy="64" r="6" fill="#5b3510"/><circle cx="32" cy="64" r="2.6" fill="#f8d79a"/></svg><span class="lt"><b>المفتاح 3</b>غيمة رعدية<br/>بتيارات صاعدة</span></button><button type="button" class="lv"><svg xmlns="http://www.w3.org/2000/svg" class="lvs" viewBox="0 0 64 84" width="56" height="74" aria-hidden="true"><defs><linearGradient id="pvb4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8d79a"/><stop offset=".5" stop-color="#cf9145"/><stop offset="1" stop-color="#8a5320"/></linearGradient></defs><circle class="lmp" cx="32" cy="11" r="7.5" fill="#6f6252" stroke="#5b3510" stroke-width="2.2"/><rect x="5" y="24" width="54" height="56" rx="11" fill="url(#pvb4)" stroke="#5b3510" stroke-width="2.5"/><circle cx="11" cy="30" r="2.3" fill="#5b3510"/><circle cx="53" cy="30" r="2.3" fill="#5b3510"/><circle cx="11" cy="74" r="2.3" fill="#5b3510"/><circle cx="53" cy="74" r="2.3" fill="#5b3510"/><path d="M14 58 A18 18 0 0 1 50 58" fill="none" stroke="#5b3510" stroke-width="5" stroke-linecap="round"/><path d="M14 58 A18 18 0 0 1 26 44" fill="none" stroke="#3d8fe0" stroke-width="2.4" stroke-linecap="round"/><path d="M38 44 A18 18 0 0 1 50 58" fill="none" stroke="#e2643b" stroke-width="2.4" stroke-linecap="round"/><g class="hdl" transform="rotate(-30 32 64)"><rect x="29.5" y="30" width="5" height="34" rx="2.5" fill="#e6e9ee" stroke="#4a4a4a" stroke-width="1.2"/><circle cx="32" cy="30" r="8.5" fill="#e9f6ff" stroke="#2a2a2a" stroke-width="1.6"/><circle cx="29.3" cy="27.3" r="2.6" fill="#fff" opacity=".75"/></g><circle cx="32" cy="64" r="6" fill="#5b3510"/><circle cx="32" cy="64" r="2.6" fill="#f8d79a"/></svg><span class="lt"><b>المفتاح 4</b>هواء بارد<br/>(تحت الصفر)</span></button></div>
+    <div class="rd"></div><p class="mq" style="margin:2px 0">ما نوع الهطل الذي تُنتجه الغيمة الآن؟</p><div class="chips copts"></div><div class="afb"></div></div>
+  </div>
   <div class="card">
     <h2>خطوات النشاط</h2>
     <ol class="steps">
@@ -99,23 +113,25 @@ ol.steps li{margin:4px 0}
   <p class="foot">درس «الغيوم والهطل» — علوم الصف الخامس — إعداد: سجاد علي رضي — TCIT419</p>
 </div>
 <script src="assets/ghaith.js"></script>
+<script src="assets/act.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 
 const S=[
- {k:'rain',btn:'المفتاح 1: هواء أعلى من الصفر',t:'الهواء من الغيمة حتى الأرض: 8 سيليزية',l:'أعلى من درجة التجمد',ans:'المطر',
+ {k:'rain',btn:'المفتاح 1: هواء دافئ (فوق الصفر)',t:'الهواء من الغيمة حتى الأرض: 8 سيليزية',l:'أعلى من درجة التجمد',ans:'المطر',
   note:'تتجمع قطرات الماء في الغيمة فيزداد سُمكها وتصبح القطرات أثقل من أن تبقى معلقة، فتسقط. ولأن الهواء أعلى من درجة تجمد الماء، تصل القطرات إلى الأرض سائلة: هذا <b>مطر</b> (هطل سائل).'},
  {k:'freezing',btn:'المفتاح 2: طبقة باردة قرب الأرض',t:'الطبقة العليا: 3 سيليزية — الطبقة القريبة من الأرض: -4 سيليزية',l:'الطبقة القريبة من الأرض تحت الصفر',ans:'المطر المتجمد',
   note:'تسقط قطرات المطر من الغيمة، ثم تمر خلال طبقة هواء باردة قريبة من سطح الأرض حرارتها أقل من درجة التجمد، فتتجمد أثناء سقوطها: هذا <b>مطر متجمد</b> (هطل صلب).'},
  {k:'hail',btn:'المفتاح 3: غيمة رعدية بتيارات صاعدة',t:'داخل الغيمة الرعدية: -10 سيليزية',l:'رياح صاعدة قوية داخل الغيمة',ans:'البَرَد',
   note:'غيمة رعدية فيها قطرات ماء وقليل من بلورات الجليد. تتجمد القطرات، وتدفعها الرياح إلى أعلى الغيمة فيتكاثف عليها مزيد من الماء ويكبر حجمها، وقد يصل إلى حجم كرة الجولف ثم تسقط: هذا <b>بَرَد</b> (هطل صلب).'},
- {k:'snow',btn:'المفتاح 4: هواء أقل من الصفر',t:'الهواء من الغيمة حتى الأرض: -5 سيليزية',l:'أقل من درجة التجمد',ans:'الثلج',
+ {k:'snow',btn:'المفتاح 4: هواء بارد (تحت الصفر)',t:'الهواء من الغيمة حتى الأرض: -5 سيليزية',l:'أقل من درجة التجمد',ans:'الثلج',
   note:'الهواء أقل من درجة تجمد الماء، فيتحول بخار الماء في الغيمة مباشرة إلى بلورات جليد تتساقط ببطء: هذا <b>ثلج</b> (هطل صلب على شكل بلورات).'}];
 const TYPES=['المطر','المطر المتجمد','البَرَد','الثلج'];let cur=0;const seen=new Set();
 const LV='<svg viewBox="0 0 40 40"><rect x="17" y="6" width="6" height="22" rx="3" fill="#0d8a93"/><circle cx="20" cy="8" r="6" fill="#ffc23d"/><rect x="8" y="28" width="24" height="8" rx="4" fill="#13466f"/></svg>';
-$('levers').innerHTML=S.map((s,i)=>`<button class="lever" data-i="${i}">${LV}${s.btn}</button>`).join('');
-function set(i){cur=i;const s=S[i];$('mv').src='models/'+s.k+'.glb';$('rt').textContent='مقياس الحرارة: '+s.t;$('rl').textContent=s.l;
+const KN=["#2f86e0", "#7cc8f2", "#7b5bd6", "#e9f6ff"];
+$('levers').innerHTML=S.map((s,i)=>`<button class="lever" data-i="${i}"><svg xmlns="http://www.w3.org/2000/svg" class="lvs" viewBox="0 0 64 84" width="56" height="74" aria-hidden="true"><defs><linearGradient id="slv${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8d79a"/><stop offset=".5" stop-color="#cf9145"/><stop offset="1" stop-color="#8a5320"/></linearGradient></defs><circle class="lmp" cx="32" cy="11" r="7.5" fill="#6f6252" stroke="#5b3510" stroke-width="2.2"/><rect x="5" y="24" width="54" height="56" rx="11" fill="url(#slv${i})" stroke="#5b3510" stroke-width="2.5"/><circle cx="11" cy="30" r="2.3" fill="#5b3510"/><circle cx="53" cy="30" r="2.3" fill="#5b3510"/><circle cx="11" cy="74" r="2.3" fill="#5b3510"/><circle cx="53" cy="74" r="2.3" fill="#5b3510"/><path d="M14 58 A18 18 0 0 1 50 58" fill="none" stroke="#5b3510" stroke-width="5" stroke-linecap="round"/><path d="M14 58 A18 18 0 0 1 26 44" fill="none" stroke="#3d8fe0" stroke-width="2.4" stroke-linecap="round"/><path d="M38 44 A18 18 0 0 1 50 58" fill="none" stroke="#e2643b" stroke-width="2.4" stroke-linecap="round"/><g class="hdl" transform="rotate(-30 32 64)"><rect x="29.5" y="30" width="5" height="34" rx="2.5" fill="#e6e9ee" stroke="#4a4a4a" stroke-width="1.2"/><circle cx="32" cy="30" r="8.5" fill="${KN[i]}" stroke="#2a2a2a" stroke-width="1.6"/><circle cx="29.3" cy="27.3" r="2.6" fill="#fff" opacity=".75"/></g><circle cx="32" cy="64" r="6" fill="#5b3510"/><circle cx="32" cy="64" r="2.6" fill="#f8d79a"/></svg><span><b>${s.btn.split(':')[0]}</b>${s.btn.split(':')[1]}</span></button>`).join('');
+function set(i){cur=i;const s=S[i];const mv=$('mv');mv.src='models/'+s.k+'.glb';mv.setAttribute('ios-src','models/'+s.k+'.usdz');const CAM={rain:['0m 0.3m 0m','25deg 74deg 1.75m'],freezing:['0m 0.3m 0m','25deg 74deg 1.75m'],hail:['0m 0.42m 0m','25deg 76deg 2.05m'],snow:['0m 0.3m 0m','25deg 74deg 1.75m']}[s.k];mv.cameraTarget=CAM[0];mv.cameraOrbit=CAM[1];$('rt').textContent='مقياس الحرارة: '+s.t;$('rl').textContent=s.l;
   document.querySelectorAll('.lever').forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('seen',seen.has(k))});
   $('obs').innerHTML=`<p class="q">شغّلت ${s.btn.split(':')[0]}. ما نوع الهطل الذي تُنتجه الغيمة الآن؟</p><div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))">${TYPES.map(t=>`<button class="opt">${t}</button>`).join('')}</div><div class="fb" id="ofb"></div>`;
   $('obs').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.textContent===s.ans;b.classList.add(ok?'right':'wrong');const f=$('ofb');f.className='fb '+(ok?'ok':'no');

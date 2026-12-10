@@ -15,11 +15,47 @@
     var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html;
     if (parent) parent.appendChild(e); return e;
   }
-  function fb(box, ok, msg) { box.className = 'afb ' + (ok ? 'ok' : 'no'); box.textContent = (ok ? '✓ ' : '✗ ') + msg; }
+  function fb(box, ok, msg) { SND.play(ok ? 'ok' : 'no', ok ? .6 : .45); box.className = box.className.replace(/\s*\b(ok|no)\b/g, '') + ' ' + (ok ? 'ok' : 'no'); box.textContent = (ok ? '✓ ' : '✗ ') + msg; }
   function stars(n, max) { var s = Math.round(n / Math.max(max, 1) * 5); return '★★★★★'.slice(0, s) + '☆☆☆☆☆'.slice(0, 5 - s); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  var raf = window.requestAnimationFrame || function (f) { return setTimeout(function () { f(Date.now()); }, 33); };
-  function loop(fn) { var on = true; (function t(ts) { if (!on) return; fn(ts || Date.now()); raf(t); })(); return function () { on = false; }; }
+  function now() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+  var raf = window.requestAnimationFrame || function (f) { return setTimeout(function () { f(now()); }, 33); };
+  function loop(fn) { var on = true; (function t(ts) { if (!on) return; fn(ts || now()); raf(t); })(); return function () { on = false; }; }
+
+
+  // ---------- تحكم بالنقر للمؤشرات والحقول (يعمل في قرّاء الكتب التي تلتقط السحب) ----------
+  function fire(inp) { if (inp.oninput) inp.oninput(); try { inp.dispatchEvent(new Event('input')); } catch (e) { } }
+  function stepper(inp) {
+    if (inp.getAttribute('data-stp')) return; inp.setAttribute('data-stp', '1');
+    var isR = inp.type === 'range', par = inp.parentNode;
+    if (par && par.tagName.toUpperCase() === 'LABEL') { var d = document.createElement('div'); d.className = 'lblw'; while (par.firstChild) d.appendChild(par.firstChild); par.parentNode.replaceChild(d, par); par = d; }
+    var step = +(inp.getAttribute('data-bstep') || (isR ? ((+inp.max - +inp.min) >= 80 ? 10 : 5) : 1));
+    var lo = inp.getAttribute('data-lo') || '−', hi = inp.getAttribute('data-hi') || '+';
+    var w = document.createElement('div'); w.className = 'stp2' + (isR ? '' : ' sm'); w.setAttribute('dir', 'ltr');
+    par.insertBefore(w, inp);
+    function mk(txt, sgn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'sb ' + (sgn < 0 ? 'lo' : 'hi'); b.textContent = txt; b.setAttribute('aria-label', sgn < 0 ? 'إنقاص' : 'زيادة');
+      b.onclick = function (e) { if (e) { e.preventDefault(); e.stopPropagation(); } var v = inp.value === '' ? 0 : +inp.value; v += sgn * step;
+        var mn = inp.min !== '' ? +inp.min : (isR ? 0 : 0), mx = inp.max !== '' ? +inp.max : 999; v = Math.max(mn, Math.min(mx, v)); inp.value = v; fire(inp); }; return b; }
+    w.appendChild(mk(lo, -1)); inp.setAttribute('dir', 'ltr'); w.appendChild(inp); w.appendChild(mk(hi, 1));
+  }
+  function steppers(r) { $$(r, 'input[type=range], input.gin, input.gsum').forEach(stepper); }
+
+
+  // ---------- مؤثرات صوتية خفيفة (تعمل بعد لمسة التلميذ فقط) ----------
+  var SND = (function () {
+    var base = '', on = true, last = {}, sc = document.currentScript;
+    try { if (!sc) { var all = document.getElementsByTagName('script'); for (var i = 0; i < all.length; i++) if (/act\.js/.test(all[i].src)) sc = all[i]; }
+      base = /js\/act\.js/.test(sc.src) ? sc.src.replace(/js\/act\.js.*$/, 'audio/') : sc.src.replace(/act\.js.*$/, 'audio/'); } catch (e) { }
+    try { on = localStorage.getItem('ghaithSnd') !== '0'; } catch (e) { }
+    function play(n, vol, gap) { if (!on || !base) return; var t = now(); if (last[n] && t - last[n] < (gap || 120)) return; last[n] = t;
+      try { var a = new Audio(base + n + '.mp3'); a.volume = vol == null ? .7 : vol; var pr = a.play(); if (pr && pr.catch) pr.catch(function () { }); } catch (e) { } }
+    function btn(root) { if (root.parentNode && root.parentNode.closest && root.parentNode.closest('[data-act]')) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'sndb';
+      function lab() { b.textContent = on ? '🔊 الصوت' : '🔇 الصوت'; b.setAttribute('aria-label', on ? 'إيقاف المؤثرات الصوتية' : 'تشغيل المؤثرات الصوتية'); }
+      b.onclick = function () { on = !on; try { localStorage.setItem('ghaithSnd', on ? '1' : '0'); } catch (e) { } $$(document, '.sndb').forEach(function (x) { x.textContent = on ? '🔊 الصوت' : '🔇 الصوت'; }); if (on) play('ok', .5); };
+      lab(); root.insertBefore(b, root.firstChild); }
+    return { play: play, btn: btn };
+  })();
 
   // ---------- رسومات مشتركة ----------
   function dropPath(x, y, s) { return 'M' + x + ' ' + (y - 14 * s) + 'C' + (x - 5 * s) + ' ' + (y - 5 * s) + ' ' + (x - 9 * s) + ' ' + y + ' ' + (x - 9 * s) + ' ' + (y + 5 * s) + 'a' + 9 * s + ' ' + 9 * s + ' 0 0 0 ' + 18 * s + ' 0c0-' + 5 * s + '-' + 4 * s + '-' + 10 * s + '-' + 9 * s + '-' + 19 * s + 'z'; }
@@ -123,7 +159,7 @@
       else fb(out, false, 'جرّب المقبض الآخر: هل يحتاج هذا التحوّل حرارةً أم برودة؟');
     }
     hot.onclick = function () { turn('h'); }; cold.onclick = function () { turn('c'); };
-    $(root, '.vh').onclick = function () { turn('h'); }; $(root, '.vc').onclick = function () { turn('c'); };
+    $(root, '.vh').onclick = function () { SND.play('valve', .6); turn('h'); }; $(root, '.vc').onclick = function () { SND.play('valve', .6); turn('c'); };
     function askName() {
       phase = 'name'; var m = MACH[i]; q.innerHTML = '<b>ما اسم هذا التحوّل؟</b>';
       shuffle(['التبخر', 'التكاثف', 'التجمد', 'الانصهار']).forEach(function (n) {
@@ -156,9 +192,10 @@
     var svg = $(root, 'svg.pond'), sl = $(root, 'input'), tv = $(root, '.tv'), out = $(root, '.afb');
     var th = thermoSVG(svg, 330, 14, 160, -10, 40, 20, true);
     var pond = el('g', {}, svg);
+    var wasFr = false;
     function draw(v) {
       while (pond.firstChild) pond.removeChild(pond.firstChild);
-      var fr = v <= 0;
+      var fr = v <= 0; if (fr && !wasFr) SND.play('freeze', .55); wasFr = fr;
       el('ellipse', { cx: 150, cy: 150, rx: 135, ry: 52, fill: '#8a5a2b' }, pond);
       el('ellipse', { cx: 150, cy: 144, rx: 124, ry: 44, fill: fr ? '#e8f6ff' : '#3fa7e0', stroke: fr ? '#9fcbe6' : '#1d6fa8', 'stroke-width': 4 }, pond);
       if (fr) { [[70, 140, 110, 128], [110, 128, 150, 150], [150, 150, 200, 132], [200, 132, 235, 150]].forEach(function (l) { el('line', { x1: l[0], y1: l[1], x2: l[2], y2: l[3], stroke: '#a9d4ee', 'stroke-width': 3 }, pond); }); flake(pond, 110, 150, .9, '#9fcbe6'); flake(pond, 205, 140, .7, '#9fcbe6'); }
@@ -193,7 +230,7 @@
     }
     var done = {};
     function upd() {
-      T = [+sa.value, +sb.value]; $(root, '.va').textContent = T[0]; $(root, '.vb').textContent = T[1];
+      var T0 = T; T = [+sa.value, +sb.value]; if ((T[0] < 0 && T0[0] >= 0) || (T[1] < 0 && T0[1] >= 0)) SND.play('freeze', .55); $(root, '.va').textContent = T[0]; $(root, '.vb').textContent = T[1];
       function st(v) { return v < 0 ? 'جليد (صلب)' : v === 0 ? 'يبدأ بالتجمد' : v >= 30 ? 'ماء سائل يتبخر منه قليل' : 'ماء سائل'; }
       cmp.innerHTML = '(أ) ' + T[0] + '°: <b>' + st(T[0]) + '</b> — (ب) ' + T[1] + '°: <b>' + st(T[1]) + '</b><br/>' + (T[0] === T[1] ? 'الكوبان متساويان في درجة الحرارة.' : (T[0] < T[1] ? 'الكوب (أ) أبرد من (ب) بفرق ' + (T[1] - T[0]) + ' درجة.' : 'الكوب (ب) أبرد من (أ) بفرق ' + (T[0] - T[1]) + ' درجة.'));
       var M = [['اجعل الكوب (أ) جليدًا.', T[0] < 0], ['اجعل (ب) ماءً سائلًا درجته 10 أو أكثر.', T[1] >= 10], ['اجعل (أ) أبرد من (ب) بعشرين درجة على الأقل.', T[1] - T[0] >= 20]];
@@ -256,7 +293,7 @@
     HS.forEach(function (p) { [0, 1].forEach(function (rep) {
       var b = h('button', 'hsb', '<i>+</i>' + p.t, strip); b.type = 'button';
       b.style.left = ((p.u + rep) / 2 * 100) + '%'; b.style.top = (p.v * 100) + '%';
-      b.onclick = function (e) { e.stopPropagation(); got[p.k] = 1; info.innerHTML = '<b>' + p.t + ':</b> ' + p.info; $$(strip, '.hsb').forEach(function (x) { if (x.textContent.indexOf(p.t) > -1) x.classList.add('got'); }); keys.textContent = 'اكتشفت ' + Object.keys(got).length + ' من ' + HS.length + ' نقاط'; };
+      b.onclick = function (e) { e.stopPropagation(); if (p.k === 'win') SND.play('thunder', .55, 2500); else if (p.k === 'rain') SND.play('rain', .45, 2000); else SND.play('tick', .35); got[p.k] = 1; info.innerHTML = '<b>' + p.t + ':</b> ' + p.info; $$(strip, '.hsb').forEach(function (x) { if (x.textContent.indexOf(p.t) > -1) x.classList.add('got'); }); keys.textContent = 'اكتشفت ' + Object.keys(got).length + ' من ' + HS.length + ' نقاط'; };
     }); });
     vp.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, o: off }; });
     window.addEventListener('pointermove', function (e) { if (drag) { off = drag.o + (drag.x - e.clientX) / (H * 2); lay(); } });
@@ -285,52 +322,111 @@
       fb($(root, '.gfb'), ok && sum, ok && sum ? 'قراءات صحيحة: 12 و0 و7، والمجموع 19 ملم. أكثر الأيام مطرًا السبت.' : (ok ? 'القراءات صحيحة؛ راجع الجمع: 12 + 0 + 7.' : 'اقرأ عند سطح الماء الأفقي، وعُدّ الخطوط من أقرب رقم مكتوب (كل خط = 1 ملم).')); };
   }
 
-  // ---------- 8) غرفة التحكم: معاينة الغيمة ----------
+  // ---------- 8) غرفة التحكم: معاينة الغيمة داخل حجرة المصنع الزجاجية ----------
   var CTL = [
-    { k: 'rain', name: 'المفتاح 1', t: 'الهواء من الغيمة حتى الأرض: 8 سيليزية', v: 8, ans: 'المطر', note: 'تتجمع القطرات في الغيمة حتى تثقل فتسقط، ولأن الهواء أعلى من درجة التجمد تصل إلى الأرض سائلة: مطر.' },
-    { k: 'freezing', name: 'المفتاح 2', t: 'فوق: 3 سيليزية — الطبقة القريبة من الأرض: -4 سيليزية', v: -4, ans: 'المطر المتجمد', note: 'قطرات المطر تتجمد أثناء سقوطها خلال الطبقة الباردة القريبة من الأرض: مطر متجمد.' },
-    { k: 'hail', name: 'المفتاح 3', t: 'داخل الغيمة الرعدية: -10 سيليزية، ورياح صاعدة', v: -10, ans: 'البَرَد', note: 'ترفع الرياح القطرات المتجمدة إلى أعلى الغيمة فيتكاثف عليها ماء أكثر ويكبر حجمها طبقة فوق طبقة ثم تسقط: بَرَد.' },
-    { k: 'snow', name: 'المفتاح 4', t: 'الهواء من الغيمة حتى الأرض: -5 سيليزية', v: -5, ans: 'الثلج', note: 'يتحول بخار الماء في الغيمة إلى بلورات جليد تتساقط ببطء: ثلج.' }];
-  function cloudShape(g, dark) {
-    var defs = el('defs', {}, g);
-    var gr = el('radialGradient', { id: 'cg' + (dark ? 'd' : 'l'), cx: '45%', cy: '35%', r: '70%' }, defs);
-    el('stop', { offset: '0', 'stop-color': dark ? '#c9d2e3' : '#ffffff' }, gr); el('stop', { offset: '1', 'stop-color': dark ? '#7d89a3' : '#cfdcec' }, gr);
-    var c = el('g', { fill: 'url(#cg' + (dark ? 'd' : 'l') + ')', stroke: dark ? '#6e7a94' : '#b9cce0', 'stroke-width': 2 }, g);
-    [[300, 120, 48], [350, 95, 60], [410, 92, 56], [460, 118, 46], [255, 140, 36], [505, 140, 36], [380, 135, 55], [320, 150, 40], [445, 150, 42]].forEach(function (b) { el('circle', { cx: b[0], cy: b[1], r: b[2] }, c); });
-    el('rect', { x: 255, y: 140, width: 250, height: 40, rx: 20 }, c);
+    { k: 'rain', t: 'الهواء من الغيمة حتى الأرض: 8 سيليزية (فوق الصفر)', v: 8, ans: 'المطر', note: 'تتجمع القطرات في الغيمة حتى تثقل فتسقط، ولأن الهواء أعلى من درجة التجمد تصل إلى الأرض سائلة: مطر.' },
+    { k: 'freezing', t: 'في الأعلى: 3 سيليزية — الطبقة القريبة من الأرض: -4 سيليزية', v: -4, ans: 'المطر المتجمد', note: 'قطرات المطر تتجمد أثناء سقوطها خلال الطبقة الباردة القريبة من الأرض: مطر متجمد.' },
+    { k: 'hail', t: 'داخل الغيمة الرعدية: -10 سيليزية، ورياح صاعدة قوية', v: -10, ans: 'البَرَد', note: 'ترفع الرياح القطرات المتجمدة إلى أعلى الغيمة فيتكاثف عليها ماء أكثر ويكبر حجمها طبقة فوق طبقة ثم تسقط: بَرَد.' },
+    { k: 'snow', t: 'الهواء من الغيمة حتى الأرض: -5 سيليزية (تحت الصفر)', v: -5, ans: 'الثلج', note: 'يتحول بخار الماء في الغيمة إلى بلورات جليد تتساقط ببطء: ثلج.' }];
+  var CX = 400, GL = 336, GR = 464, FLOOR = 352, CB = 178; // حدود الحجرة الزجاجية وأرضيتها وقاعدة الغيمة
+  function ltrNums(t) { return t.replace(/(-?\d+)/g, '\u200E$1'); }
+  function grad(defs, id, a, b) { var gr = el('radialGradient', { id: id, cx: '40%', cy: '28%', r: '75%' }, defs); el('stop', { offset: '0', 'stop-color': a }, gr); el('stop', { offset: '1', 'stop-color': b }, gr); }
+  function prettyCloud(g, k) {
+    var C = { rain: ['#ffffff', '#8796b2'], freezing: ['#fbfdff', '#7d8ca8'], hail: ['#eef1f6', '#3a4160'], snow: ['#ffffff', '#b9cadf'] }[k];
+    var top = k === 'hail' ? CB - 140 : CB - 62, defs = el('defs', {}, g);
+    var lg = el('linearGradient', { id: 'pc-' + k, gradientUnits: 'userSpaceOnUse', x1: 0, y1: top, x2: 0, y2: CB + 14 }, defs);
+    el('stop', { offset: '0', 'stop-color': C[0] }, lg); el('stop', { offset: '.55', 'stop-color': k === 'hail' ? '#9aa2b8' : C[0] }, lg); el('stop', { offset: '1', 'stop-color': C[1] }, lg);
+    var B = [[-50, -2, 24], [-30, -18, 30], [0, -30, 36], [30, -20, 30], [52, -4, 22], [-12, -6, 30], [16, -6, 30], [-62, 6, 14], [64, 6, 13]];
+    if (k === 'hail') B = B.concat([[-22, -52, 28], [12, -60, 32], [-6, -84, 28], [24, -88, 22], [-28, -98, 18], [8, -112, 20], [-34, -122, 14], [40, -120, 14]]);
+    var sh = el('g', { fill: C[1], opacity: .35 }, g);
+    B.forEach(function (b) { el('circle', { cx: CX + b[0] + 3, cy: CB - 8 + b[1] + 8, r: b[2] }, sh); });
+    var c = el('g', { fill: 'url(#pc-' + k + ')' }, g);
+    el('ellipse', { cx: CX, cy: CB, rx: 70, ry: 13 }, c);
+    B.forEach(function (b) { el('circle', { cx: CX + b[0], cy: CB - 8 + b[1], r: b[2] }, c); });
+    if (k === 'hail') { el('ellipse', { cx: CX + 2, cy: CB - 128, rx: 78, ry: 13 }, c); el('ellipse', { cx: CX - 22, cy: CB - 136, rx: 36, ry: 9 }, c); }
+    var hl = k === 'hail' ? [[-6, -96, 10], [-30, -102, 6], [6, -120, 7]] : [[-30, -24, 9], [-2, -42, 11], [-50, -8, 6], [24, -30, 6]];
+    if (k !== 'hail') hl.forEach(function (b) { el('circle', { cx: CX + b[0], cy: CB - 8 + b[1], r: b[2], fill: '#fff', opacity: .55 }, g); });
   }
+  function flakePath(r) { var d = ''; for (var i = 0; i < 6; i++) { var a = i * Math.PI / 3, c = Math.cos(a), s = Math.sin(a);
+      d += 'M0 0L' + (c * r).toFixed(1) + ' ' + (s * r).toFixed(1);
+      [.5, .75].forEach(function (f, j) { var bx = c * r * f, by = s * r * f, L = r * (j ? .22 : .32);
+        [-1, 1].forEach(function (sg) { var b2 = a + sg * Math.PI / 4; d += 'M' + bx.toFixed(1) + ' ' + by.toFixed(1) + 'L' + (bx + Math.cos(b2) * L).toFixed(1) + ' ' + (by + Math.sin(b2) * L).toFixed(1); }); }); }
+    return d; }
+  var FLK = flakePath(10);
+  function rainDrop(g, x, y, s) {
+    el('line', { x1: x, y1: y - 30 * s, x2: x, y2: y - 12 * s, stroke: '#9fd0ff', 'stroke-width': 1.6, opacity: .7, 'stroke-linecap': 'round' }, g);
+    el('path', { d: 'M' + x + ' ' + (y - 14 * s) + 'C' + (x - 2.5 * s) + ' ' + (y - 4 * s) + ' ' + (x - 4.5 * s) + ' ' + (y + 1 * s) + ' ' + x + ' ' + (y + 4.5 * s) + 'C' + (x + 4.5 * s) + ' ' + (y + 1 * s) + ' ' + (x + 2.5 * s) + ' ' + (y - 4 * s) + ' ' + x + ' ' + (y - 14 * s) + 'Z', fill: '#2f86e0', stroke: '#1b5fa8', 'stroke-width': .8 }, g);
+    el('circle', { cx: x - 1.3 * s, cy: y - .5 * s, r: 1.1 * s, fill: '#fff', opacity: .85 }, g);
+  }
+  function hailStone(g, x, y, L) { for (var j = L; j >= 1; j--) el('circle', { cx: x, cy: y, r: 2.5 + j * 3.6, fill: j % 2 ? '#fbfeff' : '#cfe7f8', stroke: '#8bbfdf', 'stroke-width': 1.3 }, g);
+    el('circle', { cx: x - 1.5 - L, cy: y - 1.5 - L, r: 1.5 + L * .5, fill: '#fff' }, g); }
+  function lever(btn, on) { var hd = btn.querySelector('.hdl'), lm = btn.querySelector('.lmp'); if (!hd) return;
+    btn._a = btn._a == null ? -30 : btn._a; btn._t = on ? 30 : -30; if (lm) lm.setAttribute('fill', on ? '#ffd84a' : '#6f6252'); }
   function actControl(root) {
-    var svg = $(root, 'svg.ov'), out = $(root, '.afb'), rd = $(root, '.rd'), opts = $(root, '.copts'), cur = 0, P = [], seen = {};
-    var back = el('g', {}, svg), sky = el('g', {}, svg), parts = el('g', {}, svg), front = el('g', {}, svg);
-    el('ellipse', { cx: 380, cy: 410, rx: 300, ry: 26, fill: '#c69a5b' }, back); el('ellipse', { cx: 380, cy: 404, rx: 290, ry: 20, fill: '#e2c08a' }, back);
-    var th = thermoSVG(front, 690, 60, 250, -10, 40, 8, true);
+    var svg = $(root, 'svg.ov'), out = $(root, '.afb'), rd = $(root, '.rd'), opts = $(root, '.copts'), cur = 0, P = [], seen = {}, FX = [], last = 0, hero = null, ground = 0;
+    var defs = el('defs', {}, svg);
+    var gl = el('linearGradient', { id: 'glz', x1: '0', y1: '0', x2: '1', y2: '0' }, defs); el('stop', { offset: '0', 'stop-color': '#fff', 'stop-opacity': 0 }, gl); el('stop', { offset: '.5', 'stop-color': '#fff', 'stop-opacity': .55 }, gl); el('stop', { offset: '1', 'stop-color': '#fff', 'stop-opacity': 0 }, gl);
+    var back = el('g', {}, svg), cloudG = el('g', {}, svg), parts = el('g', {}, svg), floorG = el('g', {}, svg), glass = el('g', {}, svg), front = el('g', {}, svg);
+    // لمعان الزجاج فوق الحجرة
+    el('rect', { x: 346, y: 100, width: 14, height: 250, rx: 7, fill: 'url(#glz)', opacity: .7 }, glass);
+    el('rect', { x: 446, y: 110, width: 7, height: 230, rx: 3.5, fill: 'url(#glz)', opacity: .5 }, glass);
+    // مقياس الحرارة على لوحة نحاسية
+    el('rect', { x: 548, y: 46, width: 86, height: 306, rx: 16, fill: '#fff7e6', stroke: '#b9772f', 'stroke-width': 4, opacity: .95 }, front);
+    var th = thermoSVG(front, 576, 62, 236, -10, 40, 8, true);
+    var bubbles = $(root, '.ctag');
+    var levers = $$(root, '.lv'); root.addEventListener('click', function () { root._heard = 1; clearTimeout(root._ht); root._ht = setTimeout(function () { root._heard = 0; }, 12000); });
     function setState(i) {
-      cur = i; var s = CTL[i]; P = []; while (sky.firstChild) sky.removeChild(sky.firstChild);
-      if (s.k === 'freezing') { el('rect', { x: 160, y: 300, width: 440, height: 100, fill: '#6fb6ff', opacity: .25 }, sky); var lb = el('text', { x: 170, y: 322, 'font-size': 16, fill: '#1d5f9e', 'font-weight': 700 }, sky); lb.textContent = 'طبقة باردة تحت الصفر'; }
-      if (s.k === 'hail') { for (var a = 0; a < 3; a++) { var ar = el('g', { 'class': 'up' }, sky); el('path', { d: 'M' + (330 + a * 50) + ' 200 v -70 l -8 10 m 8 -10 l 8 10', stroke: '#ffc23d', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, ar); } }
-      var cl = el('g', {}, sky); if (s.k === 'hail') { cl.setAttribute('transform', 'translate(0,-10) scale(1,1.15)'); } cloudShape(cl, s.k !== 'snow');
-      th.set(s.v); rd.innerHTML = '<b>' + s.name + ':</b> ' + s.t;
-      $$(root, '.lv').forEach(function (b, k) { b.classList.toggle('cur', k === i); });
+      cur = i; var s = CTL[i]; P = []; FX = []; ground = 0; hero = { y: CB + 6, L: 1, ph: 0, t: 0, x: CX + 6 };
+      while (cloudG.firstChild) cloudG.removeChild(cloudG.firstChild); while (back.firstChild) back.removeChild(back.firstChild);
+      if (s.k === 'freezing') { el('rect', { x: GL - 10, y: 286, width: GR - GL + 20, height: FLOOR - 286, fill: '#5aaeff', opacity: .28 }, back); el('line', { x1: GL - 10, x2: GR + 10, y1: 286, y2: 286, stroke: '#2f7fd0', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, back); }
+      prettyCloud(cloudG, s.k);
+      th.set(s.v); rd.innerHTML = '<b>المفتاح ' + (i + 1) + ':</b> ' + ltrNums(s.t);
+      bubbles.innerHTML = s.k === 'freezing' ? '<span class="ct1">فوق الصفر: \u200E3°</span><span class="ct2">طبقة باردة: \u200E-4°</span>' : s.k === 'hail' ? '<span class="ct1">تيارات هواء صاعدة ↑</span>' : '';
+      levers.forEach(function (b, k) { b.classList.toggle('cur', k === i); lever(b, k === i); });
       opts.innerHTML = ''; out.className = 'afb';
       ['المطر', 'المطر المتجمد', 'البَرَد', 'الثلج'].forEach(function (n) { var b = h('button', 'chip', n, opts); b.type = 'button';
-        b.onclick = function () { if (n === s.ans) { seen[i] = 1; b.classList.add('done'); fb(out, true, 'صحيح: ' + n + '. ملاحظة المصنع: ' + s.note); $$(root, '.lv').forEach(function (x, k) { x.classList.toggle('seen', !!seen[k]); }); } else { b.classList.add('bad'); fb(out, false, 'راقب جيدًا: هل يصل الماء سائلًا؟ هل يتجمد قرب الأرض؟ هل تكبر الحبات داخل الغيمة؟ هل تتساقط بلورات؟'); } }; });
-      for (var n = 0; n < (s.k === 'snow' ? 22 : 26); n++) P.push({ x: 240 + Math.random() * 290, y: 190 + Math.random() * 210, s: .7 + Math.random() * .6, ph: Math.random() * 6, layer: 0 });
-      if (s.k === 'hail') P.forEach(function (p, k) { p.inCloud = k < 4; p.layer = 1 + (k % 3); });
+        b.onclick = function () { if (n === s.ans) { seen[i] = 1; b.classList.add('done'); fb(out, true, 'صحيح: ' + n + '. ملاحظة المصنع: ' + s.note); levers.forEach(function (x, k) { x.classList.toggle('seen', !!seen[k]); }); } else { b.classList.add('bad'); fb(out, false, 'راقب جيدًا: هل يصل الماء سائلًا؟ هل يتجمد قرب الأرض؟ هل تكبر الحبات داخل الغيمة؟ هل تتساقط بلورات؟'); } }; });
+      var n0 = s.k === 'snow' ? 16 : s.k === 'hail' ? 7 : 16;
+      for (var n = 0; n < n0; n++) P.push({ x: GL + 8 + Math.random() * (GR - GL - 16), y: CB + 10 + Math.random() * (FLOOR - CB - 10), s: .8 + Math.random() * .45, ph: Math.random() * 6, L: 2 + (n % 3), ice: 0 });
     }
-    $$(root, '.lv').forEach(function (b, k) { b.onclick = function () { setState(k); }; });
+    levers.forEach(function (b, k) { b.onclick = function () { SND.play('lever', .7); setState(k); if (k === 0 || k === 1) setTimeout(function () { SND.play('rain', .45, 2000); }, 250); if (k === 2) setTimeout(function () { SND.play('thunder', .5, 3000); }, 250); }; });
     loop(function (ts) {
-      var s = CTL[cur]; while (parts.firstChild) parts.removeChild(parts.firstChild);
+      var dt = Math.max(0, Math.min(.05, (ts - (last || ts)) / 1000)); last = ts;
+      var s = CTL[cur]; while (parts.firstChild) parts.removeChild(parts.firstChild); while (floorG.firstChild) floorG.removeChild(floorG.firstChild);
+      cloudG.setAttribute('transform', 'translate(0 ' + (Math.sin(ts / 900) * 2.5).toFixed(2) + ')');
+      levers.forEach(function (b) { if (b._t != null && b._a !== b._t) { b._a += (b._t - b._a) * .25; if (Math.abs(b._t - b._a) < .5) b._a = b._t; b.querySelector('.hdl').setAttribute('transform', 'rotate(' + b._a.toFixed(1) + ' 32 64)'); } });
+      ground = Math.min(1, ground + dt / 14);
       P.forEach(function (p) {
-        if (s.k === 'rain') { p.y += 3.2 * p.s; if (p.y > 400) p.y = 185; el('path', { d: dropPath(p.x, p.y, .55 * p.s), fill: '#3f8fe0' }, parts); }
-        if (s.k === 'freezing') { p.y += 2.6 * p.s; if (p.y > 400) p.y = 185; if (p.y < 300) el('path', { d: dropPath(p.x, p.y, .55 * p.s), fill: '#3f8fe0' }, parts); else el('circle', { cx: p.x, cy: p.y, r: 5.5 * p.s, fill: '#eef9ff', stroke: '#7fb3d1', 'stroke-width': 2 }, parts); }
-        if (s.k === 'snow') { p.y += .9 * p.s; p.x += Math.sin(ts / 600 + p.ph) * .5; if (p.y > 400) p.y = 185; flake(parts, p.x, p.y, .75 * p.s, '#ffffff').setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ') scale(' + .75 * p.s + ') rotate(' + (ts / 30 + p.ph * 50) % 360 + ')'); }
-        if (s.k === 'hail') {
-          if (p.inCloud) { var ph = (ts / 1600 + p.ph) % 1, yy = 175 - Math.sin(ph * Math.PI) * 70, grow = 1 + Math.floor((ts / 1600 + p.ph) % 4);
-            for (var L = grow; L >= 1; L--) el('circle', { cx: p.x * .5 + 190, cy: yy, r: 3 + L * 3, fill: L % 2 ? '#f6fbff' : '#d6ecfb', stroke: '#7fb3d1', 'stroke-width': 1.5 }, parts); }
-          else { p.y += 3.6 * p.s; if (p.y > 400) p.y = 190; var r = 4 + p.layer * 2.6; el('circle', { cx: p.x, cy: p.y, r: r, fill: '#f6fbff', stroke: '#7fb3d1', 'stroke-width': 2 }, parts); el('circle', { cx: p.x, cy: p.y, r: r * .55, fill: 'none', stroke: '#b9dcf2', 'stroke-width': 1.5 }, parts); }
-        }
+        if (s.k === 'rain') { p.y += 260 * p.s * dt; if (p.y > FLOOR - 4) { FX.push({ x: p.x, t: ts, k: 'sp' }); p.y = CB + 12; p.x = GL + 8 + Math.random() * (GR - GL - 16); } rainDrop(parts, p.x, p.y, p.s * 1.25); }
+        if (s.k === 'freezing') { p.y += 220 * p.s * dt;
+          if (p.y > 286 && !p.ice) { p.ice = 1; FX.push({ x: p.x, y: p.y, t: ts, k: 'fz' }); if (root._heard) SND.play('tick', .25, 380); }
+          if (p.y > FLOOR - 5) { p.y = CB + 12; p.ice = 0; p.x = GL + 8 + Math.random() * (GR - GL - 16); }
+          if (p.ice) { el('circle', { cx: p.x, cy: p.y, r: 5.6 * p.s, fill: '#eefaff', stroke: '#4f9dcf', 'stroke-width': 1.8 }, parts); el('circle', { cx: p.x - 1.4, cy: p.y - 1.4, r: 1.3, fill: '#fff' }, parts); }
+          else rainDrop(parts, p.x, p.y, p.s * .95); }
+        if (s.k === 'snow') { p.y += 34 * p.s * dt; p.x += Math.sin(ts / 700 + p.ph) * 18 * dt; if (p.y > FLOOR - 4) { p.y = CB + 12; p.x = GL + 8 + Math.random() * (GR - GL - 16); }
+          el('path', { d: FLK, stroke: '#ffffff', 'stroke-width': 1.9, 'stroke-linecap': 'round', fill: 'none', transform: 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') rotate(' + ((ts / 25 + p.ph * 60) % 360).toFixed(0) + ') scale(' + (.85 * p.s).toFixed(2) + ')' }, parts);
+          el('path', { d: FLK, stroke: '#7fb3e6', 'stroke-width': .7, fill: 'none', transform: 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') rotate(' + ((ts / 25 + p.ph * 60) % 360).toFixed(0) + ') scale(' + (.85 * p.s).toFixed(2) + ')' }, parts); }
+        if (s.k === 'hail') { p.y += 300 * p.s * dt; if (p.y > FLOOR - 6) { FX.push({ x: p.x, t: ts, k: 'bn' }); if (root._heard) SND.play('tick', .3, 260); p.y = CB + 14; p.x = GL + 8 + Math.random() * (GR - GL - 16); } hailStone(parts, p.x, p.y, p.L); }
       });
-      $$(sky, '.up').forEach(function (a, k) { a.setAttribute('transform', 'translate(0 ' + (-((ts / 15 + k * 20) % 40)) + ')'); });
+      if (s.k === 'hail' && hero) { // حبة بَرَد ترتفع وتهبط داخل الغيمة وتكبر طبقة فوق طبقة ثم تسقط
+        hero.t += dt;
+        if (hero.L <= 4) { var cyc = 1.6, f = (hero.t % cyc) / cyc; hero.y = CB + 4 - Math.sin(f * Math.PI) * 92;
+          if (hero.t >= cyc * hero.L) hero.L++;
+          for (var a = 0; a < 3; a++) { var ay = CB - ((ts / 9 + a * 30) % 90); el('path', { d: 'M' + (CX - 34 + a * 34) + ' ' + (ay + 14) + 'v-18l-6 7m6-7l6 7', stroke: '#ffcf3d', 'stroke-width': 3.2, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: .95 }, parts); }
+          var lb = el('text', { x: hero.x + 46, y: hero.y + 5, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: '#ffffff', stroke: '#2b3350', 'stroke-width': 3, 'paint-order': 'stroke', 'font-family': 'Tajawal,sans-serif' }, parts); lb.textContent = 'طبقة ' + Math.min(hero.L, 4); }
+        else { hero.y += 330 * dt; if (hero.y > FLOOR - 14) { FX.push({ x: hero.x, t: ts, k: 'bn' }); hero.L = 1; hero.t = 0; hero.y = CB + 4; } }
+        hailStone(parts, hero.x, hero.y, Math.min(hero.L, 4));
+      }
+      // الأرضية: بركة مطر، جليد لامع، ثلج متراكم، حبات بَرَد
+      if (s.k === 'rain') el('ellipse', { cx: CX, cy: FLOOR, rx: 46 + 20 * ground, ry: 5 + 2 * ground, fill: '#4aa3e8', opacity: .55 }, floorG);
+      if (s.k === 'freezing') { el('ellipse', { cx: CX, cy: FLOOR, rx: 50 + 20 * ground, ry: 6, fill: '#dff3ff', stroke: '#8cc5e6', 'stroke-width': 1.5, opacity: .95 }, floorG); el('path', { d: 'M' + (CX - 40) + ' ' + (FLOOR - 1) + 'h30m14 0h22', stroke: '#fff', 'stroke-width': 2, 'stroke-linecap': 'round' }, floorG); }
+      if (s.k === 'snow') el('path', { d: 'M' + (GL + 4) + ' ' + FLOOR + 'Q ' + (CX - 30) + ' ' + (FLOOR - 4 - 12 * ground) + ' ' + CX + ' ' + (FLOOR - 3 - 10 * ground) + 'T ' + (GR - 4) + ' ' + FLOOR + 'Z', fill: '#ffffff', stroke: '#cfe0ef', 'stroke-width': 1.5 }, floorG);
+      if (s.k === 'hail') for (var q = 0; q < Math.floor(ground * 9); q++) hailStone(floorG, GL + 18 + q * 13, FLOOR - 5 - (q % 2) * 4, 1 + q % 2);
+      FX = FX.filter(function (e) { var a = (ts - e.t) / 450; if (a > 1) return false;
+        if (e.k === 'sp') { el('ellipse', { cx: e.x, cy: FLOOR - 2, rx: 3 + a * 10, ry: 1 + a * 3, fill: 'none', stroke: '#bfe3ff', 'stroke-width': 1.6, opacity: 1 - a }, floorG); }
+        if (e.k === 'fz') { var r = 5 + a * 10; el('path', { d: 'M' + (e.x - r) + ' ' + e.y + 'h' + 2 * r + 'M' + e.x + ' ' + (e.y - r) + 'v' + 2 * r + 'M' + (e.x - r * .6) + ' ' + (e.y - r * .6) + 'l' + 1.2 * r + ' ' + 1.2 * r + 'M' + (e.x + r * .6) + ' ' + (e.y - r * .6) + 'l-' + 1.2 * r + ' ' + 1.2 * r, stroke: '#e6f6ff', 'stroke-width': 2.2, opacity: 1 - a, 'stroke-linecap': 'round' }, floorG); }
+        if (e.k === 'bn') { el('path', { d: 'M' + (e.x - 8) + ' ' + (FLOOR - 4) + 'l-5 -' + (6 * (1 - a)) + 'M' + (e.x + 8) + ' ' + (FLOOR - 4) + 'l5 -' + (6 * (1 - a)), stroke: '#ffffff', 'stroke-width': 2, opacity: 1 - a }, floorG); }
+        return true; });
     });
     setState(0);
   }
@@ -386,6 +482,6 @@
   }
 
   var MAP = { sort: actSort, machine: actMachine, thermo: actThermo, freeze: actFreeze, cups: actCups, cloud: actCloud, pano: actPano, chal: actChallenges, control: actControl, quiz: actQuiz, cards: actCards };
-  function init() { $$(document, '[data-act]').forEach(function (r) { var f = MAP[r.getAttribute('data-act')]; if (f) { try { f(r); } catch (e) { var m = r.querySelector('.afb'); if (m) m.textContent = 'تعذّر تشغيل النشاط في هذا القارئ؛ استخدم الرابط.'; } } }); }
+  function init() { $$(document, '[data-act]').forEach(function (r) { var f = MAP[r.getAttribute('data-act')]; if (f) { try { steppers(r); f(r); SND.btn(r); } catch (e) { var m = r.querySelector('.afb'); if (m) m.textContent = 'تعذّر تشغيل النشاط في هذا القارئ؛ استخدم الرابط.'; } } }); try { steppers(document); } catch (e) { } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

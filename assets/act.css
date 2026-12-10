@@ -16,3 +16,21 @@
 .stp{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}.stp span{padding:5px 10px;border-radius:999px;background:#eee;color:#777;font-weight:700;font-size:14.5px}.stp span.on{background:var(--accent);color:#fff}
 .btn.chk{cursor:pointer}
 .th{max-width:130px}
+
+.stp2{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stp2 input[type=range]{flex:1;min-width:60px;margin:0}
+.stp2 .sb{flex:none;min-width:74px;height:44px;border-radius:22px;border:2px solid #8a4b16;background:linear-gradient(#f6c27a,#d08a3a);color:#3b1d05;font:800 17px 'Tajawal',sans-serif;box-shadow:0 3px 0 #8a4b16;cursor:pointer;padding:0 10px}
+.stp2 .sb.lo{background:linear-gradient(#bfe6ff,#6fb6ea);border-color:#1d5f94;box-shadow:0 3px 0 #1d5f94;color:#0b2f52}
+.stp2 .sb:active{transform:translateY(2px);box-shadow:0 1px 0 #8a4b16}
+.stp2.sm{gap:3px;justify-content:center}.stp2.sm .sb{min-width:30px;height:30px;font-size:18px;padding:0;border-radius:15px}
+.lblw{display:block;font-weight:700}
+.levers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}
+.levers .lv{display:flex;align-items:center;gap:4px;text-align:right;font-family:'Tajawal';font-weight:700;font-size:14.5px;line-height:1.3;border:3px solid #c99251;background:linear-gradient(#fffaf0,#f6e2c2);border-radius:16px;padding:4px 6px;color:#4a2a0c;cursor:pointer;box-shadow:0 4px 0 #a8692b;position:relative}
+.levers .lv .lt b{display:block;color:#8a4b16;font-size:13px}
+.levers .lv:active{transform:translateY(3px);box-shadow:0 1px 0 #a8692b}
+.levers .lv.cur{border-color:#0d8a93;background:linear-gradient(#f2fffd,#cdeeee);box-shadow:0 4px 0 #0b6f77}
+.levers .lv.seen::after{content:"✓";position:absolute;top:-8px;left:-6px;background:#1f9d63;color:#fff;border-radius:50%;width:22px;height:22px;line-height:22px;text-align:center;font-size:14px}
+.levers .lvs{flex:none}
+.ctag>span{position:absolute;background:rgba(19,70,111,.88);color:#fff;font-weight:700;font-size:13.5px;border-radius:10px;padding:2px 9px}
+.ctag>.ct1{right:61%;top:40%}.ctag>.ct2{right:61%;top:68%;background:rgba(29,95,168,.92)}
+.sndb{float:left;font:700 13px Tajawal,sans-serif;background:#fff;border:2px solid #bcd9ea;color:#13466f;border-radius:999px;padding:1px 10px;margin:0 0 4px 0;cursor:pointer;position:relative;z-index:3}
