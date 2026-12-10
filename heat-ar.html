@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آلة صنع الغيمة — واقع معزز</title>
+<meta name="description" content="نموذج ثلاثي الأبعاد وواقع معزز لآلة صنع الغيمة: أرض دافئة وبحر وفقاعات هواء ترتفع وتبرد وغيمة تتكوّن. جزء من مختبر الحرارة.">
+<link rel="stylesheet" href="assets/style.css">
+<script type="module" src="assets/lib/model-viewer.min.js"></script>
+<style>model-viewer{width:100%;height:min(66vh,480px);border-radius:24px;background:radial-gradient(circle at 50% 30%,#fff,#ffe2c4)}.arbtn{position:absolute;bottom:14px;inset-inline-start:50%;transform:translateX(50%)}</style>
+</head>
+<body class="heat">
+<div class="wrap">
+  <div class="top"><a class="brand" href="index.html"><img src="assets/img/ghaith-icon.webp" alt="">مصنع الهطل</a><span class="pill">مختبر الحرارة — واقع معزز</span></div>
+  <h1>آلة صنع الغيمة</h1>
+  <div class="ghaith"><img src="assets/img/ghaith-surprised.webp" alt=""><div class="bubble"><div class="line">ضع آلة صنع الغيمة على طاولتك! راقب الفقاعات البرتقالية الدافئة وهي ترتفع وتبرد فتصبح زرقاء، ثم تتكاثف وتصنع الغيمة في الأعلى.</div></div></div>
+  <div style="position:relative">
+    <model-viewer dir="ltr" src="models/cloudmaker.glb" alt="نموذج آلة صنع الغيمة" loading="eager" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls autoplay auto-rotate interaction-prompt="none" camera-orbit="20deg 72deg 2m" camera-target="0m 0.33m 0m" field-of-view="32deg" shadow-intensity="1" touch-action="pan-y">
+      <button slot="ar-button" class="btn arbtn">شاهدها في غرفتك</button>
+    </model-viewer>
+  </div>
+  <div class="card">
+    <h3>ماذا أرى في النموذج؟</h3>
+    <ul><li>الأرض الدافئة والبحر في الأسفل، والشمس في الزاوية.</li><li>فقاعات هواء دافئ (برتقالية) ترتفع إلى أعلى فتبرد (زرقاء).</li><li>الغيمة في الأعلى: هنا يتكاثف بخار الماء على شكل قطرات صغيرة.</li></ul>
+    <a class="btn" href="heat.html">العودة إلى مختبر الحرارة</a>
+  </div>
+  <p class="foot">درس «الغيوم والهطل» — علوم الصف الخامس — إعداد: سجاد علي رضي — TCIT419</p>
+</div>
+<script src="assets/ghaith.js"></script>
+</body>
+</html>

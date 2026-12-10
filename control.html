@@ -12,7 +12,7 @@
 model-viewer{width:100%;height:min(62vh,470px);--poster-color:transparent}
 .arbtn{position:absolute;bottom:14px;inset-inline-start:50%;transform:translateX(50%);font-size:19px;padding:12px 26px;background:#0d8a93}
 .readout{position:absolute;top:12px;inset-inline-start:12px;inset-inline-end:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;pointer-events:none}
-.readout span{background:rgba(255,255,255,.95);border-radius:14px;padding:5px 12px;font-weight:800;box-shadow:var(--shadow)}
+.readout span{background:rgba(255,255,255,.92);border-radius:12px;padding:3px 10px;font-weight:700;font-size:13px;box-shadow:var(--shadow)}
 .levers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .lever{border:3px solid #bfe3e5;background:#fff;border-radius:18px;padding:10px 6px;font:800 15px Tajawal;color:var(--deep);cursor:pointer;min-height:96px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .lever svg{width:34px;height:34px}
@@ -48,7 +48,7 @@ ol.steps li{margin:4px 0}
   <div class="card">
     <h2>الغيمة ثلاثية الأبعاد</h2>
     <div class="ar-wrap">
-      <model-viewer id="mv" src="models/rain.glb" alt="غيمة ثلاثية الأبعاد ومقياس حرارة وهطل متحرك" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls autoplay shadow-intensity="1" exposure="1.1" camera-orbit="25deg 72deg 1.6m" touch-action="pan-y">
+      <model-viewer dir="ltr" id="mv" loading="eager" interaction-prompt="none" src="models/rain.glb" alt="غيمة ثلاثية الأبعاد ومقياس حرارة وهطل متحرك" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls autoplay shadow-intensity="1" exposure="1.1" camera-orbit="25deg 75deg 2m" camera-target="0m 0.33m 0m" field-of-view="32deg" touch-action="pan-y">
         <button slot="ar-button" class="btn arbtn">ضع الغيمة على طاولتك (AR)</button>
       </model-viewer>
       <div class="readout"><span id="rt"></span><span id="rl"></span></div>
